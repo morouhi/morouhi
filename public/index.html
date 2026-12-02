@@ -2,95 +2,228 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mohamed Rouhi — Software Engineer & Full Stack Developer</title>
-  <meta name="description" content="Mohamed Rouhi, software engineer and full stack web & mobile developer based in Morocco. Laravel, Vue.js, Nuxt.js, APIs, SaaS and custom software.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mohamed Rouhi — Software Engineer &amp; Full Stack Web &amp; Mobile Developer</title>
+  <meta name="description" content="Mohamed Rouhi — Software engineer and full stack web &amp; mobile developer based in Morocco. Scalable Laravel, Vue.js, Nuxt.js, REST APIs, SaaS, mobile apps, and 2D/3D/4D interactive digital craft.">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#07070a">
-  <meta property="og:title" content="Mohamed Rouhi — Software Engineer">
-  <meta property="og:description" content="Full stack web & mobile developer based in Morocco.">
+  <meta name="theme-color" content="#050508">
+  <meta property="og:title" content="Mohamed Rouhi — Software Engineer &amp; Full Stack Developer">
+  <meta property="og:description" content="Full stack web &amp; mobile developer based in Morocco crafting scalable web apps, mobile apps, SaaS platforms, and multi-dimensional interactive experiences.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👋</text></svg>">
-  <script>document.documentElement.classList.add('js')</script>
+  <meta property="og:image" content="/assets/art-4d.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff7a18'/%3E%3Cstop offset='50%25' stop-color='%23ff2e7e'/%3E%3Cstop offset='100%25' stop-color='%237c5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='system-ui,sans-serif' font-weight='800' font-size='28'%3EMR%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="/styles.css">
+  <script src="/engines.js" defer></script>
   <script src="/main.js" defer></script>
 </head>
 <body>
+  <!-- Scroll progress beam, film grain, custom pointer halo -->
   <div class="progress" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
 
+  <!-- HEADER -->
   <header class="site-header">
     <a class="logo" href="#top" aria-label="Mohamed Rouhi, back to top">
-      <span class="logo-mark">MR</span><span class="logo-text">morouhi</span>
+      <span class="logo-mark" aria-hidden="true">
+        <span>MR</span>
+      </span>
+      <span class="logo-meta">
+        <span class="logo-text">morouhi</span>
+        <span class="logo-sub">Software Engineer</span>
+      </span>
     </a>
-    <nav aria-label="Main">
+
+    <nav class="desktop-nav" aria-label="Primary">
       <ul>
+        <li><a href="#studio">2D·3D·4D Lab</a></li>
+        <li><a href="#work">Craft</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#process">Process</a></li>
         <li><a href="#stack">Stack</a></li>
-        <li><a class="nav-cta" href="#contact">Contact</a></li>
+        <li><a class="nav-cta magnetic" href="#contact"><span>Let's talk</span></a></li>
       </ul>
     </nav>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-drawer"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
   </header>
 
+  <!-- MOBILE DRAWER -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" data-close-drawer></div>
+    <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+      <div class="mobile-drawer-top">
+        <span class="mono-tag">MOROCCO · <span data-morocco-time>GMT+1</span></span>
+        <button class="drawer-close" type="button" aria-label="Close menu" data-close-drawer>✕</button>
+      </div>
+      <nav aria-label="Mobile Primary">
+        <ul class="mobile-nav-list">
+          <li><a href="#studio" data-close-drawer><span class="idx">01</span>2D · 3D · 4D Studio</a></li>
+          <li><a href="#work" data-close-drawer><span class="idx">02</span>Featured Craft</a></li>
+          <li><a href="#services" data-close-drawer><span class="idx">03</span>Services</a></li>
+          <li><a href="#process" data-close-drawer><span class="idx">04</span>Process</a></li>
+          <li><a href="#mission" data-close-drawer><span class="idx">05</span>Mission</a></li>
+          <li><a href="#contact" data-close-drawer><span class="idx">06</span>Contact</a></li>
+        </ul>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <a class="drawer-pill" href="https://linkedin.com/in/morouhi" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a class="drawer-pill" href="https://github.com/morouhi" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="drawer-pill" href="https://instagram.com/morouhi" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+      </div>
+    </div>
+  </div>
+
   <main id="top">
-    <!-- HERO -->
+    <!-- ================================================================
+         HERO — Split Cinematic Stage + Live 4D Interactive Hyper-Portal
+         ================================================================ -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-bg" aria-hidden="true">
-        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-        <span class="grid"></span>
+        <canvas id="ambient-canvas" class="ambient-canvas"></canvas>
+        <span class="blob b1"></span>
+        <span class="blob b2"></span>
+        <span class="blob b3"></span>
+        <span class="hero-grid-lines"></span>
         <span class="spotlight"></span>
       </div>
 
-      <div class="hero-inner">
-        <p class="eyebrow intro" style="--d:0">
-          <span class="dot"></span> Available for new projects · Morocco 🇲🇦
-        </p>
+      <div class="hero-layout">
+        <!-- Left Copy Column -->
+        <div class="hero-copy">
+          <p class="eyebrow intro" style="--d:0">
+            <span class="dot" aria-hidden="true"></span>
+            <span>Available for new projects</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span>Morocco 🇲🇦</span>
+            <span class="mono-clock" data-morocco-time aria-label="Morocco local time">GMT+1</span>
+          </p>
 
-        <h1 id="hero-title" aria-label="I build web apps that help businesses grow.">
-          <span class="line" aria-hidden="true">
-            <span class="word" style="--d:1">I</span>
-            <span class="word" style="--d:2">build</span>
-          </span>
-          <span class="line rotator-line" aria-hidden="true">
-            <span class="word rotator" style="--d:3">
-              <span class="rotator-track">
-                <span class="gradient-text">web apps</span>
-                <span class="gradient-text">mobile apps</span>
-                <span class="gradient-text">SaaS platforms</span>
-                <span class="gradient-text">APIs</span>
-                <span class="gradient-text">web apps</span>
+          <h1 id="hero-title" aria-label="Engineering web apps, mobile apps, SaaS platforms, and 4D experiences that help businesses grow.">
+            <span class="line" aria-hidden="true">
+              <span class="word" style="--d:1">Engineering</span>
+            </span>
+            <span class="line rotator-line" aria-hidden="true">
+              <span class="word rotator" style="--d:2">
+                <span class="rotator-track">
+                  <span class="gradient-text">web apps</span>
+                  <span class="gradient-text">mobile apps</span>
+                  <span class="gradient-text">SaaS platforms</span>
+                  <span class="gradient-text">4D experiences</span>
+                  <span class="gradient-text">scalable APIs</span>
+                  <span class="gradient-text">web apps</span>
+                </span>
               </span>
             </span>
-          </span>
-          <span class="line" aria-hidden="true">
-            <span class="word" style="--d:4">that</span>
-            <span class="word" style="--d:5">help</span>
-            <span class="word" style="--d:6">businesses</span>
-            <span class="word" style="--d:7">grow.</span>
-          </span>
-        </h1>
+            <span class="line" aria-hidden="true">
+              <span class="word" style="--d:3">that</span>
+              <span class="word" style="--d:4">help</span>
+              <span class="word" style="--d:5">businesses</span>
+              <span class="word" style="--d:6">grow.</span>
+            </span>
+          </h1>
 
-        <p class="lead intro" style="--d:8">
-          I'm <strong>Mohamed Rouhi</strong>, a software engineer and full stack web &amp; mobile
-          developer. I help companies and startups ship <strong>scalable</strong>,
-          <strong>secure</strong> and <strong>high-performance</strong> digital products.
-        </p>
+          <p class="lead intro" style="--d:7">
+            I'm <strong>Mohamed Rouhi</strong>, a software engineer and full stack web &amp; mobile
+            developer. I partner with startups and businesses worldwide to ship
+            <strong>scalable</strong>, <strong>secure</strong>, and <strong>high-performance</strong>
+            digital products with unmistakable visual craft.
+          </p>
 
-        <p class="actions intro" style="--d:9">
-          <a class="button magnetic" href="#contact"><span>Start a project</span> <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="button button-ghost magnetic" href="https://github.com/morouhi"><span>View GitHub</span></a>
-        </p>
+          <div class="actions intro" style="--d:8">
+            <a class="button magnetic" href="#contact">
+              <span>Start a project</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="button button-glass magnetic" href="#studio">
+              <span>Enter 2D·3D·4D Lab</span>
+            </a>
+            <a class="button button-ghost magnetic" href="https://github.com/morouhi" target="_blank" rel="noopener noreferrer">
+              <span>GitHub ↗</span>
+            </a>
+          </div>
+
+          <dl class="hero-metrics intro" style="--d:9">
+            <div class="metric">
+              <dt>Full-Stack Craft</dt>
+              <dd>Web · iOS · Android</dd>
+            </div>
+            <div class="metric">
+              <dt>Core Architecture</dt>
+              <dd>Laravel · Vue · Nuxt</dd>
+            </div>
+            <div class="metric">
+              <dt>Visual Engineering</dt>
+              <dd>2D · 3D · 4D Motion</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Right Interactive 4D Hyper-Portal Stage -->
+        <div class="hero-stage intro" style="--d:5">
+          <div class="hyper-portal" id="hero-portal" data-tilt-stage>
+            <div class="portal-border" aria-hidden="true"></div>
+            <div class="portal-inner">
+              <img
+                class="portal-artwork"
+                src="/assets/art-4d.jpg"
+                alt="4D crystal tesseract hypercube sculpture with prismatic refractions"
+                width="1376"
+                height="768"
+                fetchpriority="high"
+              >
+              <canvas id="hero-4d-canvas" class="portal-canvas" aria-label="Interactive real-time 4D Tesseract hypercube rotation"></canvas>
+
+              <div class="portal-hud portal-hud-top">
+                <span class="hud-chip">
+                  <span class="hud-pulse" aria-hidden="true"></span>
+                  4D TESSERACT · LIVE
+                </span>
+                <span class="hud-hint">Drag to rotate</span>
+              </div>
+
+              <div class="portal-hud portal-hud-bottom">
+                <div class="hud-coords" id="hero-4d-coords">
+                  <span>XW <strong>0.00</strong></span>
+                  <span>ZW <strong>0.00</strong></span>
+                  <span>16V · 32E</span>
+                </div>
+                <a class="hud-jump" href="#studio" aria-label="Open interactive 2D 3D 4D Studio">
+                  <span>2D · 3D · 4D</span>
+                  <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <a class="scroll-hint intro" style="--d:11" href="#services" aria-label="Scroll to services">
+      <a class="scroll-hint intro" style="--d:11" href="#stack" aria-label="Scroll to explore">
         <span class="mouse"><span class="wheel"></span></span>
+        <span class="scroll-label">Scroll</span>
       </a>
     </section>
 
-    <!-- MARQUEE -->
+    <!-- ================================================================
+         MARQUEE — Dual-Track Stack & Capabilities Ticker
+         ================================================================ -->
     <section id="stack" class="marquee-section" aria-labelledby="stack-title">
-      <h2 id="stack-title" class="visually-hidden">Technologies &amp; tools</h2>
+      <h2 id="stack-title" class="visually-hidden">Technologies and tools</h2>
       <div class="marquee" aria-hidden="true">
         <div class="marquee-track">
           <span>PHP</span><span>Laravel</span><span>Vue.js</span><span>Nuxt.js</span><span>WordPress</span><span>JavaScript</span><span>REST APIs</span><span>MySQL</span><span>PostgreSQL</span><span>Docker</span><span>Git</span><span>Cloud</span>
@@ -99,8 +232,8 @@
       </div>
       <div class="marquee marquee-reverse" aria-hidden="true">
         <div class="marquee-track">
-          <span>Web apps</span><span>Mobile apps</span><span>SaaS</span><span>APIs</span><span>E-commerce</span><span>Automation</span><span>Dashboards</span><span>Custom software</span>
-          <span>Web apps</span><span>Mobile apps</span><span>SaaS</span><span>APIs</span><span>E-commerce</span><span>Automation</span><span>Dashboards</span><span>Custom software</span>
+          <span>Web Apps</span><span>Mobile iOS &amp; Android</span><span>SaaS Platforms</span><span>2D Vector Motion</span><span>3D Spatial UI</span><span>4D Hyper-Geometry</span><span>E-Commerce</span><span>Automation</span>
+          <span>Web Apps</span><span>Mobile iOS &amp; Android</span><span>SaaS Platforms</span><span>2D Vector Motion</span><span>3D Spatial UI</span><span>4D Hyper-Geometry</span><span>E-Commerce</span><span>Automation</span>
         </div>
       </div>
       <ul class="visually-hidden">
@@ -109,100 +242,502 @@
       </ul>
     </section>
 
-    <!-- SERVICES -->
+    <!-- ================================================================
+         01 — INTERACTIVE 2D · 3D · 4D DIMENSIONS STUDIO & ART GALLERY
+         ================================================================ -->
+    <section id="studio" class="section studio-section" aria-labelledby="studio-title">
+      <header class="section-head section-head-split reveal">
+        <div>
+          <p class="kicker">01 — Dimensions Studio</p>
+          <h2 id="studio-title">2D, 3D &amp; 4D <span class="gradient-text">Visual Craft.</span></h2>
+        </div>
+        <p class="section-lead">
+          Switch dimensions in real time — blend bespoke studio artwork with live mathematical
+          2D vector geometry, 3D spatial shaders, and 4D hyperdimensional polytopes.
+        </p>
+      </header>
+
+      <!-- Interactive Workbench -->
+      <div class="studio-workbench reveal" data-dimension="4d" data-view-mode="hybrid">
+        <div class="studio-toolbar">
+          <div class="dim-tabs" role="tablist" aria-label="Select visual dimension">
+            <button class="dim-tab" role="tab" aria-selected="false" data-dim="2d" type="button">
+              <span class="dim-badge">2D</span>
+              <span class="dim-label">Vector &amp; Motion</span>
+            </button>
+            <button class="dim-tab" role="tab" aria-selected="false" data-dim="3d" type="button">
+              <span class="dim-badge">3D</span>
+              <span class="dim-label">Spatial &amp; Depth</span>
+            </button>
+            <button class="dim-tab is-active" role="tab" aria-selected="true" data-dim="4d" type="button">
+              <span class="dim-badge">4D</span>
+              <span class="dim-label">Hyper-Dimensional</span>
+            </button>
+          </div>
+
+          <div class="view-switcher" role="group" aria-label="Render mode">
+            <button class="view-btn is-active" type="button" data-view="hybrid">Hybrid</button>
+            <button class="view-btn" type="button" data-view="live">Live Canvas</button>
+            <button class="view-btn" type="button" data-view="render">Studio Art</button>
+          </div>
+        </div>
+
+        <div class="studio-body">
+          <!-- Interactive Stage -->
+          <div class="studio-viewport" id="studio-viewport">
+            <div class="studio-art-stack" aria-hidden="true">
+              <img class="studio-art" data-art="2d" src="/assets/art-2d.jpg" alt="" loading="lazy" width="1376" height="768">
+              <img class="studio-art" data-art="3d" src="/assets/art-3d.jpg" alt="" loading="lazy" width="1376" height="768">
+              <img class="studio-art is-visible" data-art="4d" src="/assets/art-4d.jpg" alt="" loading="lazy" width="1376" height="768">
+            </div>
+            <canvas id="lab-canvas" class="studio-canvas" aria-label="Interactive 2D, 3D, and 4D visual canvas"></canvas>
+            <div class="studio-sheen" aria-hidden="true"></div>
+
+            <div class="viewport-overlay-top">
+              <span class="mono-pill" id="studio-status">4D · TESSERACT (8-CELL)</span>
+              <button class="icon-btn" id="studio-expand" type="button" aria-label="Inspect full-resolution artwork">
+                <span>Inspect</span>
+                <span aria-hidden="true">⤢</span>
+              </button>
+            </div>
+
+            <div class="viewport-overlay-bottom">
+              <span class="viewport-hint">Drag anywhere on stage to sculpt &amp; orbit</span>
+            </div>
+          </div>
+
+          <!-- Controls & Narrative Sidebar -->
+          <aside class="studio-controls">
+            <div class="studio-meta">
+              <span class="meta-chip" id="dim-tag">4TH DIMENSION · SPACETIME</span>
+              <h3 id="dim-heading">4D Hyperdimensional Polytopes</h3>
+              <p id="dim-desc">
+                True 4D coordinates (x, y, z, w) rotated across XW, YW, and ZW hyper-planes,
+                projected stereographically into 3D space with luminous temporal echo trails.
+              </p>
+            </div>
+
+            <div class="control-block">
+              <span class="control-label">Live Geometry Preset</span>
+              <div class="preset-pills" id="preset-pills" role="group" aria-label="Geometry presets">
+                <button class="preset-pill is-active" type="button" data-preset="0">Tesseract</button>
+                <button class="preset-pill" type="button" data-preset="1">24-Cell</button>
+                <button class="preset-pill" type="button" data-preset="2">Clifford Torus</button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <label class="slider-row" for="slider-phase">
+                <span class="control-label" id="phase-label">W-Axis Fold / Morph</span>
+                <span class="mono-val" id="phase-val">55%</span>
+              </label>
+              <input id="slider-phase" class="studio-range" type="range" min="0" max="100" value="55">
+            </div>
+
+            <div class="control-block">
+              <label class="slider-row" for="slider-speed">
+                <span class="control-label">Kinetic Velocity</span>
+                <span class="mono-val" id="speed-val">1.0×</span>
+              </label>
+              <input id="slider-speed" class="studio-range" type="range" min="0" max="200" value="100">
+            </div>
+
+            <div class="studio-specs">
+              <div>
+                <span>Projection</span>
+                <strong id="spec-proj">R⁴ → R³ → R²</strong>
+              </div>
+              <div>
+                <span>Frame Engine</span>
+                <strong>60 FPS Canvas</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Bespoke 2D / 3D / 4D Triptych Gallery -->
+      <div class="triptych-grid">
+        <article class="art-card reveal" style="--i:0" data-lightbox-index="0">
+          <div class="art-card-media">
+            <img src="/assets/art-2d.jpg" alt="2D Swiss modernist and Moroccan geometric star vector artwork" loading="lazy" width="1376" height="768">
+            <span class="art-badge badge-2d">2D ARTWORK</span>
+            <button class="art-zoom-btn" type="button" aria-label="View 2D artwork fullscreen" data-open-lightbox="0">⤢</button>
+          </div>
+          <div class="art-card-body">
+            <h3>2D Geometric Precision</h3>
+            <p>Swiss-modernist grids fused with Moroccan star symmetry, hairline mathematics, and kinetic vector rhythm.</p>
+            <button class="text-link" type="button" data-activate-dim="2d">Load 2D in Studio →</button>
+          </div>
+        </article>
+
+        <article class="art-card reveal" style="--i:1" data-lightbox-index="1">
+          <div class="art-card-media">
+            <img src="/assets/art-3d.jpg" alt="3D sculptural brushed titanium and refractive optical crystal prism render" loading="lazy" width="1376" height="768">
+            <span class="art-badge badge-3d">3D RENDER</span>
+            <button class="art-zoom-btn" type="button" aria-label="View 3D artwork fullscreen" data-open-lightbox="1">⤢</button>
+          </div>
+          <div class="art-card-body">
+            <h3>3D Optical Sculpture</h3>
+            <p>Machined dark titanium, refractive glass caustics, and spatial depth engineered for tactile interfaces.</p>
+            <button class="text-link" type="button" data-activate-dim="3d">Load 3D in Studio →</button>
+          </div>
+        </article>
+
+        <article class="art-card reveal" style="--i:2" data-lightbox-index="2">
+          <div class="art-card-media">
+            <img src="/assets/art-4d.jpg" alt="4D nested crystal tesseract hypercube unfolding across luminous time slices" loading="lazy" width="1376" height="768">
+            <span class="art-badge badge-4d">4D HYPERSPACE</span>
+            <button class="art-zoom-btn" type="button" aria-label="View 4D artwork fullscreen" data-open-lightbox="2">⤢</button>
+          </div>
+          <div class="art-card-body">
+            <h3>4D Tesseract Manifold</h3>
+            <p>Spatial folding through the fourth axis — cascading crystalline time-echoes and prismatic motion.</p>
+            <button class="text-link" type="button" data-activate-dim="4d">Load 4D in Studio →</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         02 — FEATURED DIGITAL ARCHITECTURE & CRAFT SHOWCASE
+         ================================================================ -->
+    <section id="work" class="section work-section" aria-labelledby="work-title">
+      <header class="section-head section-head-split reveal">
+        <div>
+          <p class="kicker">02 — Featured Craft</p>
+          <h2 id="work-title">Architecture built <span class="gradient-text">to scale.</span></h2>
+        </div>
+        <p class="section-lead">
+          From multi-tenant SaaS platforms to cross-platform mobile ecosystems and intelligent
+          business automation — every layer is engineered for speed, clarity, and longevity.
+        </p>
+      </header>
+
+      <div class="showcase-bento">
+        <!-- Wide Flagship Card -->
+        <article class="showcase-card showcase-wide reveal" style="--i:0">
+          <div class="showcase-media">
+            <img src="/assets/showcase-saas.jpg" alt="3D multi-layered dark glass SaaS cloud analytics platform visualization" loading="lazy" width="1376" height="768">
+            <button class="art-zoom-btn" type="button" aria-label="Inspect SaaS platform visualization" data-open-lightbox="3">⤢</button>
+          </div>
+          <div class="showcase-content">
+            <div class="showcase-meta">
+              <span class="mono-pill">3D ARCHITECTURE · SAAS</span>
+              <span class="showcase-index">01</span>
+            </div>
+            <h3>Multi-Tenant SaaS Platforms</h3>
+            <p>
+              End-to-end subscription platforms with real-time dashboards, role-based permissions,
+              automated billing, and resilient PostgreSQL / MySQL cloud backends.
+            </p>
+            <ul class="tech-tags" aria-label="Technologies used">
+              <li>Laravel</li><li>Vue.js</li><li>Nuxt.js</li><li>PostgreSQL</li><li>Docker</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Mobile Card -->
+        <article class="showcase-card reveal" style="--i:1">
+          <div class="showcase-media">
+            <img src="/assets/showcase-mobile.jpg" alt="3D floating twin titanium smartphones with layered holographic mobile UI cards" loading="lazy" width="1376" height="768">
+            <button class="art-zoom-btn" type="button" aria-label="Inspect Mobile ecosystem visualization" data-open-lightbox="4">⤢</button>
+          </div>
+          <div class="showcase-content">
+            <div class="showcase-meta">
+              <span class="mono-pill">3D SPATIAL · MOBILE</span>
+              <span class="showcase-index">02</span>
+            </div>
+            <h3>iOS &amp; Android Ecosystems</h3>
+            <p>
+              Responsive, fluid mobile products powered by unified REST APIs, offline-first
+              synchronization, and clean push/real-time workflows.
+            </p>
+            <ul class="tech-tags" aria-label="Technologies used">
+              <li>iOS &amp; Android</li><li>REST APIs</li><li>JavaScript</li><li>Cloud</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Automation & APIs Card -->
+        <article class="showcase-card reveal" style="--i:2">
+          <div class="showcase-media">
+            <img src="/assets/showcase-automation.jpg" alt="4D luminous faceted crystal core with orbiting glass rings and glowing data trails" loading="lazy" width="1376" height="768">
+            <button class="art-zoom-btn" type="button" aria-label="Inspect Automation and API visualization" data-open-lightbox="5">⤢</button>
+          </div>
+          <div class="showcase-content">
+            <div class="showcase-meta">
+              <span class="mono-pill">4D PIPELINE · AUTOMATION</span>
+              <span class="showcase-index">03</span>
+            </div>
+            <h3>Automation &amp; API Engines</h3>
+            <p>
+              High-throughput web services, custom ERP/CRM bridges, and automated operational
+              pipelines that eliminate manual bottlenecks across your company.
+            </p>
+            <ul class="tech-tags" aria-label="Technologies used">
+              <li>PHP</li><li>REST APIs</li><li>Webhooks</li><li>MySQL</li><li>CI/CD</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         03 — SERVICES MATRIX (With Animated 2D Vector Icons + 3D Tilt)
+         ================================================================ -->
     <section id="services" class="section" aria-labelledby="services-title">
       <header class="section-head reveal">
-        <p class="kicker">01 — Services</p>
-        <h2 id="services-title">What I do</h2>
+        <p class="kicker">03 — Services</p>
+        <h2 id="services-title">What I <span class="gradient-text">engineer.</span></h2>
       </header>
+
       <ul class="cards">
         <li class="card reveal" style="--i:0">
-          <span class="card-icon" aria-hidden="true">◐</span>
-          <h3>Web applications</h3>
-          <p>Fast, maintainable web apps built around real business needs.</p>
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="26" height="20" rx="4"/>
+              <path d="M3 11h26"/>
+              <circle cx="8" cy="8" r="1" fill="currentColor" stroke="none"/>
+              <circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/>
+              <path class="svg-draw" d="M11 16l-3 2.5L11 21M21 16l3 2.5L21 21M17.5 15l-3 7"/>
+            </svg>
+          </span>
+          <h3>Web Applications</h3>
+          <p>Fast, maintainable full-stack web apps built with Laravel, Vue.js, and Nuxt.js around real business goals.</p>
+          <span class="card-foot">01 · Full-Stack</span>
         </li>
+
         <li class="card reveal" style="--i:1">
-          <span class="card-icon" aria-hidden="true">▢</span>
-          <h3>Mobile apps</h3>
-          <p>iOS and Android apps backed by a solid, shared backend.</p>
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="8" y="3" width="16" height="26" rx="3.5"/>
+              <path d="M13 6.5h6"/>
+              <circle cx="16" cy="25" r="1" fill="currentColor" stroke="none"/>
+              <path class="svg-draw" d="M12 14h8M12 18h5"/>
+            </svg>
+          </span>
+          <h3>Mobile Apps</h3>
+          <p>Seamless iOS and Android applications backed by a rock-solid, shared API architecture.</p>
+          <span class="card-foot">02 · iOS &amp; Android</span>
         </li>
+
         <li class="card reveal" style="--i:2">
-          <span class="card-icon" aria-hidden="true">⌁</span>
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="7" cy="16" r="3"/>
+              <circle cx="25" cy="8" r="3"/>
+              <circle cx="25" cy="24" r="3"/>
+              <path class="svg-draw" d="M10 14.5l12-5M10 17.5l12 5"/>
+              <circle cx="16" cy="16" r="1.5" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
           <h3>Backend &amp; APIs</h3>
-          <p>Secure, well-documented REST APIs and web services.</p>
+          <p>Secure, cleanly documented REST APIs, microservices, and database schemas designed for peak load.</p>
+          <span class="card-foot">03 · Architecture</span>
         </li>
+
         <li class="card reveal" style="--i:3">
-          <span class="card-icon" aria-hidden="true">◇</span>
-          <h3>SaaS platforms</h3>
-          <p>Multi-tenant products with billing, roles and dashboards.</p>
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="16,4 28,10.5 16,17 4,10.5"/>
+              <path class="svg-draw" d="M4 16.5L16 23l12-6.5M4 22L16 28.5 28 22"/>
+            </svg>
+          </span>
+          <h3>SaaS Platforms</h3>
+          <p>Multi-tenant software products complete with onboarding, billing, granular roles, and live analytics.</p>
+          <span class="card-foot">04 · Multi-Tenant</span>
         </li>
+
         <li class="card reveal" style="--i:4">
-          <span class="card-icon" aria-hidden="true">↻</span>
-          <h3>Business automation</h3>
-          <p>Internal tools that take repetitive work off your team.</p>
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path class="svg-spin" d="M25.5 16a9.5 9.5 0 1 1-2.8-6.7"/>
+              <path d="M25.5 6v4.5H21"/>
+              <circle cx="16" cy="16" r="3"/>
+            </svg>
+          </span>
+          <h3>Business Automation</h3>
+          <p>Custom internal software, integrations, and intelligent workflows that lift repetitive work off your team.</p>
+          <span class="card-foot">05 · Workflows</span>
         </li>
+
         <li class="card reveal" style="--i:5">
-          <span class="card-icon" aria-hidden="true">◎</span>
-          <h3>E-commerce</h3>
-          <p>Online stores and custom checkout flows that convert.</p>
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 7h3l2.6 12.2a2 2 0 0 0 2 1.6h10.8a2 2 0 0 0 2-1.5L27 11H9"/>
+              <circle cx="13" cy="25.5" r="1.8"/>
+              <circle cx="22.5" cy="25.5" r="1.8"/>
+            </svg>
+          </span>
+          <h3>E-Commerce &amp; Custom</h3>
+          <p>High-converting storefronts, WordPress &amp; custom checkouts, and tailored business platforms.</p>
+          <span class="card-foot">06 · Conversion</span>
         </li>
       </ul>
     </section>
 
-    <!-- PROCESS -->
-    <section id="process" class="section" aria-labelledby="process-title">
-      <header class="section-head reveal">
-        <p class="kicker">02 — Process</p>
-        <h2 id="process-title">How I work</h2>
-      </header>
-      <ol class="steps">
-        <li class="step reveal" style="--i:0">
-          <span class="step-num">01</span>
-          <div><h3>Discover</h3><p>We talk through your goals, users and constraints, and agree on scope.</p></div>
-        </li>
-        <li class="step reveal" style="--i:1">
-          <span class="step-num">02</span>
-          <div><h3>Design</h3><p>I plan the architecture and the screens before writing production code.</p></div>
-        </li>
-        <li class="step reveal" style="--i:2">
-          <span class="step-num">03</span>
-          <div><h3>Build</h3><p>Short iterations with regular demos, so you see progress every week.</p></div>
-        </li>
-        <li class="step reveal" style="--i:3">
-          <span class="step-num">04</span>
-          <div><h3>Launch &amp; grow</h3><p>Deployment, monitoring and improvements after go-live.</p></div>
-        </li>
-      </ol>
+    <!-- ================================================================
+         04 — PROCESS TIMELINE
+         ================================================================ -->
+    <section id="process" class="section process-section" aria-labelledby="process-title">
+      <div class="process-layout">
+        <header class="section-head process-sticky reveal">
+          <p class="kicker">04 — Process</p>
+          <h2 id="process-title">How we ship <span class="gradient-text">fast &amp; clean.</span></h2>
+          <p class="section-lead">
+            A transparent, milestone-driven workflow designed for clarity from day one through
+            cloud deployment and long-term growth.
+          </p>
+        </header>
+
+        <ol class="steps">
+          <li class="step reveal" style="--i:0">
+            <span class="step-num">01</span>
+            <div class="step-card">
+              <h3>Discover &amp; Align</h3>
+              <p>We map your business objectives, user journeys, and technical constraints to lock a sharp, realistic roadmap.</p>
+            </div>
+          </li>
+          <li class="step reveal" style="--i:1">
+            <span class="step-num">02</span>
+            <div class="step-card">
+              <h3>Architect &amp; Design</h3>
+              <p>Data models, API contracts, and interactive interfaces are architected with precision before production code begins.</p>
+            </div>
+          </li>
+          <li class="step reveal" style="--i:2">
+            <span class="step-num">03</span>
+            <div class="step-card">
+              <h3>Build &amp; Iterate</h3>
+              <p>Rapid, clean engineering cycles with weekly live demos, automated tests, and responsive motion polish.</p>
+            </div>
+          </li>
+          <li class="step reveal" style="--i:3">
+            <span class="step-num">04</span>
+            <div class="step-card">
+              <h3>Launch &amp; Scale</h3>
+              <p>Zero-downtime cloud deployment, Dockerized infrastructure, performance tuning, and continuous iteration after go-live.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
     </section>
 
-    <!-- MISSION -->
+    <!-- ================================================================
+         05 — MISSION MANIFESTO (Scroll-Scrubbed Luminous Typography)
+         ================================================================ -->
     <section id="mission" class="section mission" aria-labelledby="mission-title">
-      <p class="kicker reveal">03 — Mission</p>
-      <h2 id="mission-title" class="visually-hidden">My mission</h2>
-      <p class="mission-text" data-split>
-        To build high-quality web and mobile software that helps businesses improve
-        efficiency, reach more customers and scale faster.
-      </p>
+      <div class="mission-backdrop" aria-hidden="true">
+        <svg class="sacred-rings" viewBox="0 0 600 600" fill="none">
+          <circle cx="300" cy="300" r="260" stroke="url(#ringGrad)" stroke-width="0.7" stroke-dasharray="6 10"/>
+          <circle cx="300" cy="300" r="195" stroke="url(#ringGrad)" stroke-width="0.6"/>
+          <polygon points="300,52 475,125 548,300 475,475 300,548 125,475 52,300 125,125" stroke="url(#ringGrad)" stroke-width="0.6" opacity="0.5"/>
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="600" y2="600" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff7a18"/>
+              <stop offset="50%" stop-color="#ff2e7e"/>
+              <stop offset="100%" stop-color="#7c5cff"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="mission-inner">
+        <p class="kicker reveal">05 — Mission</p>
+        <h2 id="mission-title" class="visually-hidden">My mission</h2>
+        <p class="mission-text" data-split>
+          To engineer high-quality web and mobile software that empowers businesses to move
+          faster, captivate every user, and scale without limits.
+        </p>
+      </div>
     </section>
 
-    <!-- CONTACT -->
+    <!-- ================================================================
+         06 — CONTACT PORTAL
+         ================================================================ -->
     <section id="contact" class="section contact" aria-labelledby="contact-title">
-      <p class="kicker reveal">04 — Contact</p>
+      <div class="contact-orbit" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+
+      <p class="kicker reveal">06 — Contact</p>
       <h2 id="contact-title" class="contact-title reveal">
-        Let's build<br><span class="gradient-text">something great.</span>
+        Let's build<br><span class="gradient-text">something unforgettable.</span>
       </h2>
-      <p class="reveal">Have a project in mind? Reach out on any of these:</p>
+      <p class="contact-lead reveal">
+        Have a web app, mobile product, or SaaS idea in mind? Let's turn it into reality —
+        working with clients worldwide from Morocco 🇲🇦.
+      </p>
+
       <ul class="links reveal">
-        <li><a class="pill magnetic" href="https://linkedin.com/in/morouhi"><span>LinkedIn ↗</span></a></li>
-        <li><a class="pill magnetic" href="https://instagram.com/morouhi"><span>Instagram ↗</span></a></li>
-        <li><a class="pill magnetic" href="https://github.com/morouhi"><span>GitHub ↗</span></a></li>
+        <li>
+          <a class="pill pill-primary magnetic" href="https://linkedin.com/in/morouhi" target="_blank" rel="noopener noreferrer">
+            <span class="pill-inner">
+              <svg class="social-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              <span>LinkedIn ↗</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="pill magnetic" href="https://github.com/morouhi" target="_blank" rel="noopener noreferrer">
+            <span class="pill-inner">
+              <svg class="social-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+              <span>GitHub ↗</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="pill magnetic" href="https://instagram.com/morouhi" target="_blank" rel="noopener noreferrer">
+            <span class="pill-inner">
+              <svg class="social-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+              <span>Instagram ↗</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <button class="pill pill-copy magnetic" id="copy-link-btn" type="button">
+            <span class="pill-inner">
+              <span id="copy-link-text">Share portfolio ⧉</span>
+            </span>
+          </button>
+        </li>
       </ul>
     </section>
   </main>
 
+  <!-- FOOTER -->
   <footer class="site-footer">
-    <p>© 2026 Mohamed Rouhi</p>
-    <a href="#top">Back to top ↑</a>
+    <div class="footer-left">
+      <p>© 2026 <strong>Mohamed Rouhi</strong> · Engineered in Morocco 🇲🇦</p>
+    </div>
+    <div class="footer-right">
+      <a href="#studio">2D·3D·4D Studio</a>
+      <a href="#work">Craft</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
   </footer>
+
+  <!-- FULLSCREEN ARTWORK LIGHTBOX MODAL -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-content">
+      <div class="lightbox-bar">
+        <span class="mono-pill" id="lightbox-badge">4D HYPERSPACE</span>
+        <div class="lightbox-actions">
+          <button class="lb-btn" id="lb-prev" type="button" aria-label="Previous artwork">←</button>
+          <button class="lb-btn" id="lb-next" type="button" aria-label="Next artwork">→</button>
+          <button class="lb-btn" type="button" aria-label="Close lightbox" data-close-lightbox>✕</button>
+        </div>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="/assets/art-4d.jpg" alt="">
+      </div>
+      <div class="lightbox-caption">
+        <h3 id="lightbox-title">4D Tesseract Manifold</h3>
+        <p id="lightbox-desc"></p>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

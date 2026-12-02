@@ -3,17 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page not found — Mohamed Rouhi</title>
-  <meta name="color-scheme" content="light dark">
+  <title>404 — Lost in the 4th Dimension · Mohamed Rouhi</title>
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050508">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <script src="/engines.js" defer></script>
 </head>
 <body>
-  <main>
-    <section class="hero">
-      <h1>Page not found</h1>
-      <p class="lead">That page doesn't exist.</p>
-      <p class="actions"><a class="button" href="/">Back to home</a></p>
+  <div class="grain" aria-hidden="true"></div>
+  <main class="page-404">
+    <div class="hero-bg" aria-hidden="true">
+      <canvas id="canvas-404" class="ambient-canvas" style="opacity: 0.9"></canvas>
+      <span class="blob b1"></span>
+      <span class="blob b3"></span>
+    </div>
+
+    <section class="card-404" aria-labelledby="title-404">
+      <p class="kicker" style="justify-content: center">DIMENSION NOT FOUND</p>
+      <div class="code-404 gradient-text" aria-hidden="true">404</div>
+      <h1 id="title-404" style="font-size: clamp(1.5rem, 3.5vw, 2.2rem); margin-bottom: 0.75rem;">
+        You slipped out of spacetime.
+      </h1>
+      <p class="lead" style="margin: 0 auto 1.8rem; font-size: 1rem;">
+        That route doesn't exist in this dimension — jump back to the portfolio portal.
+      </p>
+      <p class="actions" style="justify-content: center; margin-top: 0;">
+        <a class="button" href="/"><span>Return to morouhi</span> <span class="arrow" aria-hidden="true">→</span></a>
+      </p>
     </section>
   </main>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const c = document.getElementById('canvas-404');
+      if (c && window.MorouhiEngines?.createHeroHyperEngine) {
+        window.MorouhiEngines.createHeroHyperEngine(c);
+      }
+    });
+  </script>
 </body>
 </html>

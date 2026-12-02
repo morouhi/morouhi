@@ -1,0 +1,10 @@
+{
+  // Must match the Worker's project name in the Cloudflare dashboard.
+  "name": "morouhi",
+  "compatibility_date": "2026-12-01",
+  // Static site: everything in ./public is served as-is.
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}

@@ -108,7 +108,42 @@
      ======================================================================== */
   const header = document.querySelector('.site-header');
   const readBar = document.querySelector('.read-bar');
+  const browserFrame = document.querySelector('.browser-frame');
+  const phoneFrame = document.querySelector('.phone-frame');
+  const processGrid = document.getElementById('process-grid');
+  const processSteps = processGrid ? [...processGrid.querySelectorAll('.proc-step')] : [];
   let lastY = window.scrollY;
+
+  // Split manifesto headline into words for smooth scroll illumination
+  const manifesto = document.querySelector('[data-split-words]');
+  let manifestoWords = [];
+  if (manifesto) {
+    const plain = manifesto.textContent.trim().replace(/\s+/g, ' ');
+    manifesto.setAttribute('aria-label', plain);
+    const walkAndWrap = (node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const frag = document.createDocumentFragment();
+        const parts = node.textContent.split(/(\s+)/);
+        for (const part of parts) {
+          if (!part) continue;
+          if (/^\s+$/.test(part)) {
+            frag.append(part);
+          } else {
+            const sp = document.createElement('span');
+            sp.className = 'mw';
+            sp.setAttribute('aria-hidden', 'true');
+            sp.textContent = part;
+            frag.append(sp);
+          }
+        }
+        node.replaceWith(frag);
+      } else if (node.nodeType === Node.ELEMENT_NODE) {
+        [...node.childNodes].forEach(walkAndWrap);
+      }
+    };
+    [...manifesto.childNodes].forEach(walkAndWrap);
+    manifestoWords = [...manifesto.querySelectorAll('.mw')];
+  }
 
   function onScroll() {
     const y = window.scrollY;
@@ -118,6 +153,33 @@
     if (readBar) {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       readBar.style.setProperty('--progress', max > 0 ? y / max : 0);
+    }
+
+    if (!reduceMotion) {
+      // Subtle physical Z-layer parallax between Hero browser and mobile phone
+      if (browserFrame && phoneFrame && window.innerWidth > 680) {
+        const p = Math.min(1, Math.max(0, y / Math.max(window.innerHeight, 650)));
+        browserFrame.style.setProperty('--scroll-browser', `${p * 18}px`);
+        phoneFrame.style.setProperty('--scroll-phone', `${p * -26}px`);
+      }
+
+      // Process horizontal progress rail + sequential step illumination
+      if (processGrid) {
+        const r = processGrid.getBoundingClientRect();
+        const fill = Math.min(1, Math.max(0, (window.innerHeight * 0.78 - r.top) / Math.max(r.height + 160, 1)));
+        processGrid.style.setProperty('--proc-fill', fill.toFixed(3));
+        processSteps.forEach((step, idx) => {
+          step.classList.toggle('is-lit', fill >= idx * 0.24 + 0.06);
+        });
+      }
+
+      // Manifesto scroll-scrubbed word illumination
+      if (manifestoWords.length && manifesto) {
+        const r = manifesto.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (window.innerHeight * 0.85 - r.top) / (window.innerHeight * 0.55)));
+        const count = Math.round(p * manifestoWords.length);
+        manifestoWords.forEach((w, i) => w.classList.toggle('is-lit', i < count));
+      }
     }
   }
 
@@ -168,13 +230,18 @@
   const phoneOrders = document.getElementById('phone-orders');
 
   const CHART_DATA = {
-    '7d':  { rev: '$12,480', delta: '+11.2%', lat: '34 ms', orders: '142', pts: [0.38, 0.46, 0.42, 0.62, 0.58, 0.78, 0.86] },
-    '30d': { rev: '$48,920', delta: '+18.4%', lat: '38 ms', orders: '584', pts: [0.22, 0.34, 0.31, 0.48, 0.54, 0.51, 0.68, 0.72, 0.84, 0.91] },
-    '12m': { rev: '$542,600', delta: '+64.0%', lat: '36 ms', orders: '6.4k', pts: [0.16, 0.24, 0.29, 0.35, 0.44, 0.52, 0.58, 0.65, 0.71, 0.79, 0.87, 0.95] },
+    '7d':  { rev: 12480,  revFmt: (v) => `$${Math.round(v).toLocaleString()}`, delta: '+11.2%', lat: '34 ms', orders: '142',  bars: [36, 52, 48, 72, 64, 88], pts: [0.38, 0.46, 0.42, 0.62, 0.58, 0.78, 0.86, 0.82, 0.88, 0.90] },
+    '30d': { rev: 48920,  revFmt: (v) => `$${Math.round(v).toLocaleString()}`, delta: '+18.4%', lat: '38 ms', orders: '584',  bars: [42, 68, 55, 88, 76, 95], pts: [0.22, 0.34, 0.31, 0.48, 0.54, 0.51, 0.68, 0.72, 0.84, 0.91] },
+    '12m': { rev: 542600, revFmt: (v) => `$${Math.round(v).toLocaleString()}`, delta: '+64.0%', lat: '36 ms', orders: '6.4k', bars: [28, 44, 58, 70, 84, 98], pts: [0.16, 0.25, 0.32, 0.40, 0.49, 0.57, 0.65, 0.74, 0.84, 0.95] },
   };
 
+  const phoneBarEls = [...document.querySelectorAll('.phone-bars span')];
   let activeRange = '30d';
+  let displayedPts = [...CHART_DATA['30d'].pts];
+  let displayedRev = CHART_DATA['30d'].rev;
+  let revealProgress = reduceMotion ? 1 : 0;
   let chartHoverIdx = -1;
+  let chartMorphRaf = null;
   let drawHeroChart = null;
 
   if (heroChartCanvas) {
@@ -197,8 +264,9 @@
 
       const accent = cssVar('--accent') || '#c84b24';
       const ink = cssVar('--ink') || '#121110';
+      const bg = cssVar('--bg') || '#f5f2eb';
       const line = cssVar('--line') || 'rgba(18,17,16,0.12)';
-      const pts = CHART_DATA[activeRange].pts;
+      const pts = displayedPts;
 
       ctx.clearRect(0, 0, cw, ch);
 
@@ -224,7 +292,15 @@
         y: padTop + plotH * (1 - v),
       }));
 
-      // Smooth monotone-like quadratic curve
+      // Clip progressively during intro draw-in
+      ctx.save();
+      if (revealProgress < 1) {
+        ctx.beginPath();
+        ctx.rect(0, 0, padX + plotW * revealProgress + 8, ch);
+        ctx.clip();
+      }
+
+      // Smooth quadratic curve
       ctx.beginPath();
       ctx.moveTo(coords[0].x, coords[0].y);
       for (let i = 0; i < coords.length - 1; i++) {
@@ -235,7 +311,6 @@
       const last = coords[coords.length - 1];
       ctx.lineTo(last.x, last.y);
 
-      // Soft warm terracotta wash under line
       const fillPath = new Path2D();
       fillPath.moveTo(coords[0].x, ch - padBot);
       fillPath.lineTo(coords[0].x, coords[0].y);
@@ -249,43 +324,102 @@
       fillPath.closePath();
 
       const grad = ctx.createLinearGradient(0, padTop, 0, ch - padBot);
-      grad.addColorStop(0, withAlpha(accent, 0.2));
+      grad.addColorStop(0, withAlpha(accent, 0.22));
       grad.addColorStop(1, withAlpha(accent, 0));
       ctx.fillStyle = grad;
       ctx.fill(fillPath);
 
-      // Crisp stroke
       ctx.strokeStyle = accent;
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 2.1;
       ctx.lineCap = 'round';
       ctx.stroke();
+      ctx.restore();
 
-      // Highlight active or last point
-      const focusIdx = chartHoverIdx >= 0 && chartHoverIdx < coords.length ? chartHoverIdx : coords.length - 1;
-      const fp = coords[focusIdx];
-      ctx.strokeStyle = line;
-      ctx.setLineDash([3, 4]);
-      ctx.beginPath();
-      ctx.moveTo(fp.x, padTop);
-      ctx.lineTo(fp.x, ch - padBot);
-      ctx.stroke();
-      ctx.setLineDash([]);
+      if (revealProgress >= 0.96) {
+        const focusIdx = chartHoverIdx >= 0 && chartHoverIdx < coords.length ? chartHoverIdx : coords.length - 1;
+        const fp = coords[focusIdx];
+        ctx.strokeStyle = line;
+        ctx.setLineDash([3, 4]);
+        ctx.beginPath();
+        ctx.moveTo(fp.x, padTop);
+        ctx.lineTo(fp.x, ch - padBot);
+        ctx.stroke();
+        ctx.setLineDash([]);
 
-      ctx.fillStyle = accent;
-      ctx.beginPath();
-      ctx.arc(fp.x, fp.y, 4.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = ink;
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
+        ctx.fillStyle = accent;
+        ctx.beginPath();
+        ctx.arc(fp.x, fp.y, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = bg;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Crisp floating hover value tag when scrubbing
+        if (chartHoverIdx >= 0) {
+          const val = Math.round(CHART_DATA[activeRange].rev * (0.45 + pts[focusIdx] * 0.65));
+          const label = `$${val.toLocaleString()}`;
+          ctx.font = '500 10px "IBM Plex Mono", monospace';
+          const tw = ctx.measureText(label).width + 14;
+          const bx = Math.min(cw - tw - 8, Math.max(8, fp.x - tw / 2));
+          const by = Math.max(6, fp.y - 28);
+          ctx.fillStyle = ink;
+          ctx.beginPath();
+          ctx.roundRect?.(bx, by, tw, 20, 6);
+          if (!ctx.roundRect) ctx.rect(bx, by, tw, 20);
+          ctx.fill();
+          ctx.fillStyle = bg;
+          ctx.textAlign = 'center';
+          ctx.fillText(label, bx + tw / 2, by + 13.5);
+        }
+      }
     };
+
+    function morphToRange(nextRange) {
+      const fromPts = [...displayedPts];
+      const toPts = CHART_DATA[nextRange].pts;
+      const fromRev = displayedRev;
+      const toRev = CHART_DATA[nextRange].rev;
+      if (reduceMotion) {
+        displayedPts = [...toPts];
+        displayedRev = toRev;
+        if (heroRev) heroRev.textContent = CHART_DATA[nextRange].revFmt(toRev);
+        drawHeroChart();
+        return;
+      }
+      if (chartMorphRaf) cancelAnimationFrame(chartMorphRaf);
+      const start = performance.now();
+      const dur = 620;
+      function step(now) {
+        const t = Math.min(1, (now - start) / dur);
+        const ease = 1 - Math.pow(1 - t, 3);
+        displayedPts = toPts.map((target, i) => fromPts[i] + (target - fromPts[i]) * ease);
+        displayedRev = fromRev + (toRev - fromRev) * ease;
+        if (heroRev) heroRev.textContent = CHART_DATA[nextRange].revFmt(displayedRev);
+        drawHeroChart();
+        if (t < 1) chartMorphRaf = requestAnimationFrame(step);
+      }
+      chartMorphRaf = requestAnimationFrame(step);
+    }
+
+    // Smooth left-to-right entrance draw on first load
+    if (!reduceMotion) {
+      const t0 = performance.now() + 260;
+      function introDraw(now) {
+        if (now < t0) { requestAnimationFrame(introDraw); return; }
+        const t = Math.min(1, (now - t0) / 950);
+        revealProgress = 1 - Math.pow(1 - t, 3);
+        drawHeroChart();
+        if (t < 1) requestAnimationFrame(introDraw);
+      }
+      requestAnimationFrame(introDraw);
+    }
 
     new ResizeObserver(drawHeroChart).observe(heroChartCanvas);
     drawHeroChart();
 
     heroChartCanvas.addEventListener('pointermove', (e) => {
       const r = heroChartCanvas.getBoundingClientRect();
-      const pts = CHART_DATA[activeRange].pts;
+      const pts = displayedPts;
       const idx = Math.round(((e.clientX - r.left) / r.width) * (pts.length - 1));
       chartHoverIdx = Math.max(0, Math.min(pts.length - 1, idx));
       drawHeroChart();
@@ -305,28 +439,47 @@
           b.setAttribute('aria-selected', String(active));
         });
         const d = CHART_DATA[activeRange];
-        if (heroRev) heroRev.textContent = d.rev;
         if (heroDelta) heroDelta.textContent = d.delta;
         if (heroLat) heroLat.textContent = d.lat;
         if (phoneOrders) phoneOrders.textContent = d.orders;
-        drawHeroChart();
+        phoneBarEls.forEach((bar, idx) => {
+          if (d.bars[idx] != null) bar.style.setProperty('--h', `${d.bars[idx]}%`);
+        });
+        morphToRange(activeRange);
       });
     });
   }
 
-  // Subtle physical tilt on Hero device cluster (desktop fine pointer only)
+  // Subtle physical tilt + magnetic pull on desktop fine pointers
   const tiltStage = document.getElementById('hero-tilt-stage');
-  if (tiltStage && finePointer && !reduceMotion) {
-    tiltStage.addEventListener('pointermove', (e) => {
-      const r = tiltStage.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width;
-      const y = (e.clientY - r.top) / r.height;
-      tiltStage.style.setProperty('--ry', `${(x - 0.5) * 6}deg`);
-      tiltStage.style.setProperty('--rx', `${(0.5 - y) * 5}deg`);
-    });
-    tiltStage.addEventListener('pointerleave', () => {
-      tiltStage.style.setProperty('--rx', '0deg');
-      tiltStage.style.setProperty('--ry', '0deg');
+  if (finePointer && !reduceMotion) {
+    if (tiltStage) {
+      tiltStage.addEventListener('pointermove', (e) => {
+        const r = tiltStage.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top) / r.height;
+        tiltStage.style.setProperty('--ry', `${(x - 0.5) * 6.5}deg`);
+        tiltStage.style.setProperty('--rx', `${(0.5 - y) * 5.5}deg`);
+      });
+      tiltStage.addEventListener('pointerleave', () => {
+        tiltStage.style.setProperty('--rx', '0deg');
+        tiltStage.style.setProperty('--ry', '0deg');
+      });
+    }
+
+    document.querySelectorAll('.magnetic').forEach((el) => {
+      const inner = el.querySelector('span');
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height / 2);
+        el.style.transform = `translate(${dx * 0.16}px, ${dy * 0.24}px)`;
+        if (inner) inner.style.transform = `translate(${dx * 0.06}px, ${dy * 0.1}px)`;
+      });
+      el.addEventListener('pointerleave', () => {
+        el.style.transform = '';
+        if (inner) inner.style.transform = '';
+      });
     });
   }
 
@@ -571,6 +724,13 @@
   const noteCopyBtn = document.getElementById('note-copy-btn');
   const noteCopyLabel = document.getElementById('note-copy-label');
   const noteLinkedinBtn = document.getElementById('note-linkedin-btn');
+  const noteWhatsappBtn = document.getElementById('note-whatsapp-btn');
+  const copyPhoneBtn = document.getElementById('copy-phone-btn');
+
+  copyPhoneBtn?.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('+212621070690'); } catch {}
+    showToast('Phone number +212 621 070 690 copied.');
+  });
 
   const chosenScopes = new Set(['Web Application']);
   let chosenTime = 'Fast MVP (2–4 weeks)';
@@ -625,6 +785,12 @@
     resetTimer = setTimeout(() => {
       if (noteCopyLabel) noteCopyLabel.textContent = 'Copy note';
     }, 2400);
+  });
+
+  noteWhatsappBtn?.addEventListener('click', () => {
+    const encoded = encodeURIComponent(buildNote());
+    showToast('Opening WhatsApp with your project note.');
+    window.open(`https://wa.me/212621070690?text=${encoded}`, '_blank', 'noopener,noreferrer');
   });
 
   noteLinkedinBtn?.addEventListener('click', async () => {

@@ -311,6 +311,8 @@ p {
 }
 
 .header-cta {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   padding: 0.52rem 1.05rem;
@@ -320,13 +322,31 @@ p {
   text-decoration: none;
   font-size: 0.88rem;
   font-weight: 600;
-  transition: background-color 0.25s, transform 0.25s var(--ease);
+  transition: transform 0.35s var(--ease), color 0.3s;
+}
+
+.header-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: translateY(102%);
+  transition: transform 0.42s var(--ease);
+  z-index: 0;
+}
+
+.header-cta:hover::before {
+  transform: translateY(0);
 }
 
 .header-cta:hover {
-  background: var(--accent);
   color: #fdfcf9;
   transform: translateY(-1px);
+}
+
+.header-cta > * {
+  position: relative;
+  z-index: 1;
 }
 
 .menu-btn {
@@ -443,6 +463,8 @@ p {
    ========================================================================== */
 
 .btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -454,7 +476,13 @@ p {
   text-decoration: none;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: background-color 0.25s var(--ease), color 0.25s, border-color 0.25s, transform 0.25s var(--ease);
+  transition: background-color 0.3s var(--ease), color 0.3s, border-color 0.3s, transform 0.35s var(--ease);
+}
+
+.btn > span {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.35s var(--ease);
 }
 
 .btn-primary {
@@ -462,10 +490,23 @@ p {
   color: var(--bg);
 }
 
-.btn-primary:hover {
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
   background: var(--accent);
+  transform: translateY(104%);
+  border-radius: inherit;
+  transition: transform 0.45s var(--ease);
+  z-index: 0;
+}
+
+.btn-primary:hover::before {
+  transform: translateY(0);
+}
+
+.btn-primary:hover {
   color: #fdfcf9;
-  transform: translateY(-1px);
 }
 
 .btn-outline {
@@ -480,11 +521,15 @@ p {
 }
 
 .btn-arrow {
-  transition: transform 0.25s var(--ease);
+  transition: transform 0.3s var(--ease);
 }
 
 .btn:hover .btn-arrow {
-  transform: translateX(3px);
+  transform: translateX(4px);
+}
+
+.magnetic {
+  will-change: transform;
 }
 
 /* ==========================================================================
@@ -519,7 +564,14 @@ p {
   height: 7px;
   border-radius: 50%;
   background: var(--signal);
-  box-shadow: 0 0 0 3px var(--signal-soft);
+  box-shadow: 0 0 0 0 var(--signal-soft);
+  animation: status-ping 2.4s ease-out infinite;
+}
+
+@keyframes status-ping {
+  0% { box-shadow: 0 0 0 0 var(--signal-soft); }
+  70% { box-shadow: 0 0 0 7px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
 }
 
 .meta-sep {
@@ -552,21 +604,21 @@ p {
 
 .rise {
   display: inline-block;
-  animation: text-rise 0.95s var(--ease) both;
-  animation-delay: calc(var(--d, 0) * 85ms + 80ms);
+  animation: text-rise 1s var(--ease) both;
+  animation-delay: calc(var(--d, 0) * 90ms + 70ms);
 }
 
 @keyframes text-rise {
-  from { transform: translateY(108%); opacity: 0; }
+  from { transform: translateY(115%) rotate(1.4deg); opacity: 0; }
 }
 
 .intro {
-  animation: fade-in 0.85s var(--ease) both;
-  animation-delay: calc(var(--d, 0) * 75ms + 120ms);
+  animation: fade-in 0.9s var(--ease) both;
+  animation-delay: calc(var(--d, 0) * 80ms + 110ms);
 }
 
 @keyframes fade-in {
-  from { opacity: 0; transform: translateY(16px); }
+  from { opacity: 0; transform: translateY(20px); }
 }
 
 .hero-lead {
@@ -632,6 +684,8 @@ p {
   background: var(--surface);
   box-shadow: var(--shadow);
   overflow: hidden;
+  translate: 0 var(--scroll-browser, 0px);
+  transition: translate 0.2s linear, box-shadow 0.35s var(--ease);
 }
 
 .browser-bar {
@@ -807,6 +861,13 @@ p {
   color: var(--bg);
   box-shadow: var(--shadow);
   transform: translateZ(26px);
+  translate: 0 var(--scroll-phone, 0px);
+  animation: phone-float 6.5s ease-in-out infinite alternate;
+}
+
+@keyframes phone-float {
+  from { margin-bottom: 0; }
+  to { margin-bottom: 8px; }
 }
 
 .phone-notch {
@@ -860,6 +921,7 @@ p {
   height: var(--h);
   border-radius: 3px;
   background: color-mix(in srgb, var(--bg) 22%, transparent);
+  transition: height 0.7s var(--ease), background-color 0.3s;
 }
 
 .phone-bars span.is-hi {
@@ -1141,6 +1203,13 @@ p {
   width: var(--w);
   border-radius: inherit;
   background: var(--ink);
+  transform-origin: left center;
+  animation: bar-grow 0.75s var(--ease) both;
+}
+
+@keyframes bar-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 .bar-row:first-child .bar-track i {
@@ -1209,6 +1278,11 @@ p {
 
 .m-screen.is-active {
   display: grid;
+  animation: screen-slide 0.38s var(--ease) both;
+}
+
+@keyframes screen-slide {
+  from { opacity: 0; transform: translateX(14px); }
 }
 
 .m-screen > strong {
@@ -1486,17 +1560,35 @@ p {
 }
 
 .ledger-row {
+  position: relative;
   display: grid;
   grid-template-columns: 3.5rem minmax(11rem, 0.9fr) minmax(0, 1.55fr) auto;
   align-items: baseline;
   gap: 0.8rem 1.8rem;
   padding: 1.55rem 0;
   border-bottom: 1px solid var(--band-line);
-  transition: padding-left 0.3s var(--ease), background-color 0.3s;
+  transition: padding-left 0.35s var(--ease), background-color 0.3s;
+}
+
+.ledger-row::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.5s var(--ease);
 }
 
 .ledger-row:hover {
-  padding-left: 0.65rem;
+  padding-left: 0.75rem;
+}
+
+.ledger-row:hover::after {
+  transform: scaleX(1);
 }
 
 .ledger-num {
@@ -1567,6 +1659,7 @@ p {
    ========================================================================== */
 
 .process-grid {
+  position: relative;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1575,17 +1668,45 @@ p {
   gap: 1.4rem;
 }
 
+.process-grid::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(var(--proc-fill, 0));
+  pointer-events: none;
+  transition: transform 0.12s linear;
+}
+
 .proc-step {
-  padding-top: 1.3rem;
+  padding-top: 1.35rem;
   border-top: 1px solid var(--line-strong);
+  transition: border-color 0.4s var(--ease);
 }
 
 .proc-num {
-  display: inline-block;
+  display: inline-grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
   font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: var(--accent);
-  margin-bottom: 0.9rem;
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-bottom: 0.95rem;
+  transition: background-color 0.4s var(--ease), color 0.4s, border-color 0.4s, transform 0.4s var(--ease);
+}
+
+.proc-step.is-lit .proc-num {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fdfcf9;
+  transform: scale(1.06);
 }
 
 .proc-step h3 {
@@ -1650,6 +1771,15 @@ p {
   margin-bottom: 1.5rem;
 }
 
+.manifesto-quote .mw {
+  opacity: 0.24;
+  transition: opacity 0.35s var(--ease);
+}
+
+.manifesto-quote .mw.is-lit {
+  opacity: 1;
+}
+
 .about-bio {
   margin: 0;
   color: var(--ink-2);
@@ -1702,6 +1832,11 @@ p {
   margin: 0 0 1.25rem;
   color: var(--ink-2);
   font-size: 0.93rem;
+  animation: faq-slide 0.35s var(--ease) both;
+}
+
+@keyframes faq-slide {
+  from { opacity: 0; transform: translateY(-6px); }
 }
 
 /* ==========================================================================
@@ -1736,6 +1871,35 @@ p {
 
 .channel-list li {
   border-bottom: 1px solid var(--line);
+}
+
+.channel-phone-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.channel-phone-row a {
+  flex: 1;
+}
+
+.copy-phone-btn {
+  flex: none;
+  padding: 0.3rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.copy-phone-btn:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
 }
 
 .channel-list a {
@@ -2049,10 +2213,16 @@ p {
     padding-right: 0;
   }
 
+  .process-grid::after {
+    display: none;
+  }
+
   .phone-frame {
     position: static;
     width: 100%;
     transform: none;
+    translate: none;
+    animation: none;
   }
 
   .kpi-strip {
@@ -2109,4 +2279,7 @@ p {
   }
   .js .reveal { opacity: 1; translate: none; }
   .js .reveal-rule { transform: scaleX(1); }
+  .manifesto-quote .mw { opacity: 1; }
+  .phone-frame { animation: none !important; translate: none !important; }
+  .browser-frame { translate: none !important; }
 }

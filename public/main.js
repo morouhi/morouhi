@@ -36,6 +36,20 @@
      ======================================================================== */
   const navToggle = document.querySelector('.nav-toggle');
   const drawer = document.getElementById('mobile-drawer');
+  const toastEl = document.getElementById('toast');
+  let toastTimer;
+
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.setAttribute('aria-hidden', 'false');
+    toastEl.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove('is-visible');
+      toastEl.setAttribute('aria-hidden', 'true');
+    }, 3000);
+  }
 
   function setDrawerOpen(open) {
     if (!drawer || !navToggle) return;
@@ -67,6 +81,37 @@
     { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
   );
   document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+  // Active section Scroll-Spy for Desktop Navbar
+  const navLinks = [...document.querySelectorAll('.desktop-nav a[data-nav]')];
+  if (navLinks.length) {
+    const spySections = navLinks
+      .map((a) => document.getElementById(a.dataset.nav))
+      .filter(Boolean);
+    const spyObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navLinks.forEach((a) => a.classList.toggle('is-active', a.dataset.nav === id));
+          }
+        }
+      },
+      { rootMargin: '-32% 0px -58% 0px', threshold: 0.01 }
+    );
+    spySections.forEach((sec) => spyObserver.observe(sec));
+  }
+
+  // Crisp single-open FAQ accordion polish
+  const faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach((item) => {
+    item.addEventListener('toggle', () => {
+      if (!item.open) return;
+      faqItems.forEach((other) => {
+        if (other !== item && other.open) other.open = false;
+      });
+    });
+  });
 
   const header = document.querySelector('.site-header');
   const progressBar = document.querySelector('.progress');
@@ -411,6 +456,7 @@
     await copyBriefToClipboard();
     briefCopyOnly.classList.add('copied');
     if (briefCopyLabel) briefCopyLabel.textContent = 'Brief copied ✓';
+    showToast('✓ Project brief copied to clipboard.');
     clearTimeout(copyResetTimer);
     copyResetTimer = setTimeout(() => {
       briefCopyOnly.classList.remove('copied');
@@ -422,6 +468,7 @@
     await copyBriefToClipboard();
     if (briefCopyLabel) briefCopyLabel.textContent = 'Copied! Paste on LinkedIn ✓';
     briefCopyOnly?.classList.add('copied');
+    showToast('✓ Brief copied! Opening LinkedIn so you can paste & send.');
     window.open('https://linkedin.com/in/morouhi', '_blank', 'noopener,noreferrer');
     clearTimeout(copyResetTimer);
     copyResetTimer = setTimeout(() => {
@@ -430,15 +477,29 @@
     }, 3200);
   });
 
-  // Quick prefill from Solution cards & Blueprint modal
+  // Quick prefill from Solution cards, Engagement models & Blueprint modal
   function jumpToBriefWithService(serviceName) {
     selectSingleServiceInBrief(serviceName);
     const target = document.getElementById('brief-builder');
     target?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+    showToast(`✓ Selected "${serviceName}" in your project brief.`);
+  }
+
+  function jumpToBriefWithTimeline(timelineValue) {
+    selectedTimeline = timelineValue;
+    timelineChips.forEach((c) => c.classList.toggle('is-active', c.dataset.timeline === timelineValue));
+    renderBrief();
+    const target = document.getElementById('brief-builder');
+    target?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+    showToast(`✓ Selected "${timelineValue}" in your project brief.`);
   }
 
   document.querySelectorAll('[data-prefill-service]').forEach((btn) => {
     btn.addEventListener('click', () => jumpToBriefWithService(btn.dataset.prefillService));
+  });
+
+  document.querySelectorAll('[data-prefill-timeline]').forEach((btn) => {
+    btn.addEventListener('click', () => jumpToBriefWithTimeline(btn.dataset.prefillTimeline));
   });
 
   modalRequestBtn?.addEventListener('click', () => {
@@ -484,7 +545,7 @@
       });
     }
 
-    document.querySelectorAll('.card, .solution-card').forEach((card) => {
+    document.querySelectorAll('.card, .solution-card, .engage-card').forEach((card) => {
       card.addEventListener('pointermove', (e) => {
         const r = card.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width;

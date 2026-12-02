@@ -11,6 +11,43 @@
   <meta property="og:description" content="Full-stack web &amp; mobile developer based in Morocco helping startups and companies ship scalable, secure, high-performance digital products.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="/assets/hero-showcase.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mohamed Rouhi — Software Engineer &amp; Full-Stack Developer">
+  <meta name="twitter:description" content="Full-stack web &amp; mobile developer based in Morocco building scalable web apps, mobile apps, SaaS platforms, and custom software.">
+  <meta name="twitter:image" content="/assets/hero-showcase.jpg">
+  <link rel="preload" as="image" href="/assets/hero-showcase.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mohamed Rouhi",
+    "alternateName": "morouhi",
+    "jobTitle": "Software Engineer & Full-Stack Web and Mobile Developer",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "MA"
+    },
+    "sameAs": [
+      "https://linkedin.com/in/morouhi",
+      "https://github.com/morouhi",
+      "https://instagram.com/morouhi"
+    ],
+    "knowsAbout": [
+      "Web Application Development",
+      "Mobile App Development",
+      "PHP",
+      "Laravel",
+      "Vue.js",
+      "Nuxt.js",
+      "WordPress",
+      "REST APIs",
+      "MySQL",
+      "PostgreSQL",
+      "Docker",
+      "SaaS Platforms"
+    ]
+  }
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='52%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%232dd4bf'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='system-ui,sans-serif' font-weight='800' font-size='28'%3EMR%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,11 +76,12 @@
 
     <nav class="desktop-nav" aria-label="Primary">
       <ul>
-        <li><a href="#work">Solutions</a></li>
-        <li><a href="#architecture">Architecture</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#process">Process</a></li>
-        <li><a href="#about">About</a></li>
+        <li><a href="#work" data-nav="work">Solutions</a></li>
+        <li><a href="#architecture" data-nav="architecture">Architecture</a></li>
+        <li><a href="#services" data-nav="services">Services</a></li>
+        <li><a href="#process" data-nav="process">Process</a></li>
+        <li><a href="#engagement" data-nav="engagement">Engagement</a></li>
+        <li><a href="#faq" data-nav="faq">FAQ</a></li>
         <li><a class="nav-cta magnetic" href="#contact"><span>Start a project</span></a></li>
       </ul>
     </nav>
@@ -75,8 +113,9 @@
           <li><a href="#architecture" data-close-drawer><span class="idx">02</span>Full-Stack Architecture</a></li>
           <li><a href="#services" data-close-drawer><span class="idx">03</span>Services</a></li>
           <li><a href="#process" data-close-drawer><span class="idx">04</span>Why Me &amp; Process</a></li>
-          <li><a href="#about" data-close-drawer><span class="idx">05</span>Mission &amp; About</a></li>
-          <li><a href="#contact" data-close-drawer><span class="idx">06</span>Start a Project</a></li>
+          <li><a href="#engagement" data-close-drawer><span class="idx">05</span>Engagement Models</a></li>
+          <li><a href="#faq" data-close-drawer><span class="idx">06</span>Client FAQ</a></li>
+          <li><a href="#contact" data-close-drawer><span class="idx">07</span>Start a Project</a></li>
         </ul>
       </nav>
       <div class="mobile-drawer-footer">
@@ -604,7 +643,79 @@
     </section>
 
     <!-- ================================================================
-         05 — ABOUT & MISSION MANIFESTO
+         05 — ENGAGEMENT MODELS (Clear Ways Clients Can Hire You)
+         ================================================================ -->
+    <section id="engagement" class="section" aria-labelledby="engagement-title">
+      <header class="section-head section-head-split reveal">
+        <div>
+          <p class="kicker">05 — Engagement Models</p>
+          <h2 id="engagement-title">Flexible ways <span class="gradient-text">to work together.</span></h2>
+        </div>
+        <p class="section-lead">
+          Whether you need a rapid launch-ready MVP, a full custom platform, or an ongoing
+          senior engineer embedded with your team—pick the model that fits your stage.
+        </p>
+      </header>
+
+      <div class="engagement-grid">
+        <article class="engage-card reveal" style="--i:0">
+          <div class="engage-top">
+            <span class="mono-pill">2–4 WEEKS</span>
+            <h3>Rapid MVP Sprint</h3>
+            <p>Validate your product fast with a production-grade foundation—not throwaway prototype code.</p>
+          </div>
+          <ul class="engage-list">
+            <li>Core web or mobile MVP engineered end-to-end</li>
+            <li>Clean Laravel API + responsive Vue / Nuxt UI</li>
+            <li>Weekly clickable staging builds &amp; demos</li>
+            <li>Cloud deployment &amp; full Git repository ownership</li>
+          </ul>
+          <button class="button button-ghost engage-btn" type="button" data-prefill-timeline="Fast MVP (2–4 weeks)">
+            <span>Choose Rapid MVP</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <article class="engage-card engage-featured reveal" style="--i:1">
+          <div class="engage-top">
+            <span class="mono-pill mono-pill-featured">MOST POPULAR · 1–3 MONTHS</span>
+            <h3>Full Product Build</h3>
+            <p>Complete turnkey architecture and development for SaaS platforms, mobile ecosystems, and e-commerce.</p>
+          </div>
+          <ul class="engage-list">
+            <li>Full architecture, database design &amp; UI system</li>
+            <li>Web app + optional iOS &amp; Android companion apps</li>
+            <li>Payments, user roles, dashboards &amp; integrations</li>
+            <li>Dockerized cloud setup, security &amp; launch support</li>
+          </ul>
+          <button class="button engage-btn" type="button" data-prefill-timeline="Full Launch (1–3 months)">
+            <span>Start Full Build</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <article class="engage-card reveal" style="--i:2">
+          <div class="engage-top">
+            <span class="mono-pill">ONGOING PARTNER</span>
+            <h3>Dedicated Engineer</h3>
+            <p>A reliable senior full-stack developer shipping features, automations, and scale alongside your team.</p>
+          </div>
+          <ul class="engage-list">
+            <li>Continuous feature delivery &amp; API development</li>
+            <li>Performance optimization &amp; legacy refactoring</li>
+            <li>Direct communication with zero agency layers</li>
+            <li>Flexible monthly cadence aligned to your roadmap</li>
+          </ul>
+          <button class="button button-ghost engage-btn" type="button" data-prefill-timeline="Long-term Partner">
+            <span>Discuss Partnership</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         06 — ABOUT & MISSION MANIFESTO
          ================================================================ -->
     <section id="about" class="section mission" aria-labelledby="mission-title">
       <div class="mission-backdrop" aria-hidden="true">
@@ -623,21 +734,108 @@
       </div>
 
       <div class="mission-inner">
-        <p class="kicker reveal">05 — My Mission</p>
+        <p class="kicker reveal">06 — My Mission</p>
         <h2 id="mission-title" class="visually-hidden">About Mohamed Rouhi and mission</h2>
         <p class="mission-text" data-split>
           To build high-quality web and mobile software that helps businesses improve efficiency,
           win more customers, and scale faster worldwide.
         </p>
         <p class="mission-sub reveal">
-          Based in <strong>Morocco 🇲🇦</strong> · Partnering remotely with founders, startups, and
-          enterprises across Europe, North America, MENA, and worldwide.
+          Based in <strong>Morocco 🇲🇦 (GMT+1)</strong> · Seamlessly collaborating with founders,
+          startups, and enterprises across Europe, MENA, North America, and worldwide.
         </p>
       </div>
     </section>
 
     <!-- ================================================================
-         06 — CLIENT PROJECT BRIEF BUILDER & DIRECT CONTACT
+         07 — CLIENT FAQ (Clear Answers Before We Start)
+         ================================================================ -->
+    <section id="faq" class="section faq-section" aria-labelledby="faq-title">
+      <div class="faq-layout">
+        <header class="section-head reveal">
+          <p class="kicker">07 — Client FAQ</p>
+          <h2 id="faq-title">Questions clients <span class="gradient-text">ask first.</span></h2>
+          <p class="section-lead" style="margin-top: 1.1rem;">
+            Everything you need to know about ownership, timelines, communication, and post-launch support.
+          </p>
+        </header>
+
+        <div class="faq-list reveal" style="--i:1">
+          <details class="faq-item" open>
+            <summary>
+              <span>Do I get 100% ownership of the source code and project assets?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Yes—always. Everything is developed in clean, version-controlled Git repositories
+                with full documentation, Docker configuration, and zero proprietary lock-in so your
+                company owns every line of code forever.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Can you build both the web platform and the mobile app (iOS &amp; Android)?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Absolutely. One major advantage of hiring a full-stack web &amp; mobile engineer is
+                that your web app, admin dashboard, and iOS/Android mobile apps share a single
+                unified Laravel / REST API backend and database—cutting cost and launch time.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>How will I track progress while you build my project?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                We work in transparent weekly milestones with live staging links and regular demos.
+                You can test every screen on desktop and mobile as it's built—so there are never
+                any surprises at the finish line.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Do you work with international clients outside Morocco?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Yes—I collaborate remotely with clients worldwide. Operating from Morocco (GMT+1)
+                provides effortless real-time overlap with Europe, the UK, MENA, and North American
+                morning hours.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Do you handle cloud deployment and post-launch support?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Yes. I handle end-to-end deployment using Docker, MySQL/PostgreSQL optimization,
+                SSL/security hardening, and monitoring—plus optional ongoing support and feature
+                sprints as your user base grows.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         08 — CLIENT PROJECT BRIEF BUILDER & DIRECT CONTACT
          ================================================================ -->
     <section id="contact" class="section contact-section" aria-labelledby="contact-title">
       <div class="contact-orbit" aria-hidden="true">
@@ -647,7 +845,7 @@
       <div class="contact-grid">
         <!-- Left Direct Pitch & Social Channels -->
         <div class="contact-info reveal">
-          <p class="kicker">06 — Start a Project</p>
+          <p class="kicker">08 — Start a Project</p>
           <h2 id="contact-title" class="contact-heading">
             Ready to build<br><span class="gradient-text">something great?</span>
           </h2>
@@ -747,6 +945,9 @@
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-hidden="true"></div>
 
   <!-- SOLUTION BLUEPRINT MODAL -->
   <div id="blueprint-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">

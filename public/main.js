@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Morouhi Portfolio — Interactive Motion & 2D / 3D / 4D Studio Controller
-   Progressive enhancement · Reduced-motion & touch aware · Zero dependencies
+   Morouhi Portfolio — Executive Interactive Controller
+   Solutions filter · Blueprint modals · Architecture switcher · Brief builder
    ========================================================================== */
 
 (() => {
@@ -11,7 +11,7 @@
   const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
 
   /* ========================================================================
-     1. Live Morocco (Casablanca) Clock
+     1. Live Morocco (Casablanca) Local Time
      ======================================================================== */
   const clockNodes = document.querySelectorAll('[data-morocco-time]');
   function updateMoroccoTime() {
@@ -25,7 +25,7 @@
       }).format(new Date());
       clockNodes.forEach((el) => { el.textContent = `${formatted} MA`; });
     } catch {
-      // Fallback safely if ICU timezone unavailable
+      // Safe fallback
     }
   }
   updateMoroccoTime();
@@ -36,7 +36,6 @@
      ======================================================================== */
   const navToggle = document.querySelector('.nav-toggle');
   const drawer = document.getElementById('mobile-drawer');
-  const drawerCloseBtns = document.querySelectorAll('[data-close-drawer]');
 
   function setDrawerOpen(open) {
     if (!drawer || !navToggle) return;
@@ -47,13 +46,14 @@
   }
 
   navToggle?.addEventListener('click', () => {
-    const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
-    setDrawerOpen(!isOpen);
+    setDrawerOpen(navToggle.getAttribute('aria-expanded') !== 'true');
   });
-  drawerCloseBtns.forEach((btn) => btn.addEventListener('click', () => setDrawerOpen(false)));
+  document.querySelectorAll('[data-close-drawer]').forEach((el) => {
+    el.addEventListener('click', () => setDrawerOpen(false));
+  });
 
   /* ========================================================================
-     3. Scroll Reveal Observer
+     3. Scroll Reveals, Header Glass, Scroll Progress & Mission Word Lighting
      ======================================================================== */
   const revealObserver = new IntersectionObserver(
     (entries) => {
@@ -68,9 +68,6 @@
   );
   document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
-  /* ========================================================================
-     4. Header Scroll Glass, Progress Bar, Process Spine & Mission Split
-     ======================================================================== */
   const header = document.querySelector('.site-header');
   const progressBar = document.querySelector('.progress');
   const stepsEl = document.querySelector('.steps');
@@ -117,7 +114,7 @@
     if (missionWords.length && !reduceMotion) {
       const sectionRect = mission.closest('.mission')?.getBoundingClientRect();
       if (sectionRect) {
-        const p = clamp((window.innerHeight * 0.72 - sectionRect.top) / (sectionRect.height * 0.68));
+        const p = clamp((window.innerHeight * 0.72 - sectionRect.top) / (sectionRect.height * 0.66));
         const lit = Math.round(p * missionWords.length);
         missionWords.forEach((w, i) => w.classList.toggle('lit', i < lit));
       }
@@ -140,337 +137,327 @@
   onScroll();
 
   /* ========================================================================
-     5. Initialize Live 2D / 3D / 4D Visual Engines
+     4. Initialize Spatial Visual Engines
      ======================================================================== */
   const engines = window.MorouhiEngines;
 
-  // Ambient hero cosmic starfield
   const ambientCanvas = document.getElementById('ambient-canvas');
-  if (ambientCanvas && engines?.createAmbientField) {
-    engines.createAmbientField(ambientCanvas);
+  if (ambientCanvas && engines?.createSpatialAuroraField) {
+    engines.createSpatialAuroraField(ambientCanvas);
   }
 
-  // Hero 4D Tesseract Hyper-Portal
-  const hero4dCanvas = document.getElementById('hero-4d-canvas');
-  const heroPortal = document.getElementById('hero-portal');
-  const heroCoords = document.getElementById('hero-4d-coords');
-  if (hero4dCanvas && engines?.createHeroHyperEngine) {
-    const coordNums = heroCoords ? heroCoords.querySelectorAll('strong') : [];
-    engines.createHeroHyperEngine(hero4dCanvas, {
-      interactiveHost: hero4dCanvas,
-      onTelemetry({ xw, zw }) {
-        if (coordNums[0]) coordNums[0].textContent = xw.toFixed(2);
-        if (coordNums[1]) coordNums[1].textContent = zw.toFixed(2);
-      },
-    });
+  const heroAuraCanvas = document.getElementById('hero-aura-canvas');
+  if (heroAuraCanvas && engines?.createHeroSpatialAura) {
+    engines.createHeroSpatialAura(heroAuraCanvas);
+  }
+
+  const archCanvas = document.getElementById('arch-flow-canvas');
+  let archFlow = null;
+  if (archCanvas && engines?.createArchitectureFlowEngine) {
+    archFlow = engines.createArchitectureFlowEngine(archCanvas);
   }
 
   /* ========================================================================
-     6. Interactive 2D · 3D · 4D Dimensions Studio Workbench
+     5. Interactive Solutions Filter
      ======================================================================== */
-  const DIM_META = {
-    '2d': {
-      tag: '2ND DIMENSION · VECTOR & MOTION',
-      heading: '2D Geometric Precision & Kinetic Vector Art',
-      desc: 'Crisp mathematical star tessellations, harmonic Lissajous ribbons, and pointer-reactive vector flow fields inspired by Swiss grids and Moroccan geometric craft.',
-      phaseLabel: 'Symmetry / Harmonic Fold',
-      proj: 'R² Vector Plane',
-      lightboxIndex: 0,
-      presets: ['Star Tessellation', 'Lissajous Ribbons', 'Vector Flow'],
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const solutionCards = document.querySelectorAll('.solution-card');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.filter;
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      solutionCards.forEach((card) => {
+        const match = cat === 'all' || card.dataset.category === cat;
+        card.classList.toggle('is-hidden', !match);
+        if (match) card.classList.add('is-in');
+      });
+    });
+  });
+
+  /* ========================================================================
+     6. Interactive Full-Stack Architecture Layer Switcher
+     ======================================================================== */
+  const TIER_LABELS = [
+    'TIER 01 · WEB & MOBILE INTERFACES',
+    'TIER 02 · LARAVEL & REST API CORE',
+    'TIER 03 · DATABASE, DOCKER & CLOUD',
+  ];
+  const archTiers = document.querySelectorAll('.arch-tier');
+  const archBadge = document.getElementById('arch-active-badge');
+
+  archTiers.forEach((tierBtn) => {
+    tierBtn.addEventListener('click', () => {
+      const idx = Number(tierBtn.dataset.tier);
+      archTiers.forEach((b) => {
+        const active = b === tierBtn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      if (archBadge) archBadge.textContent = TIER_LABELS[idx] || TIER_LABELS[0];
+      archFlow?.setTier(idx);
+    });
+  });
+
+  /* ========================================================================
+     7. Client Solution Blueprint Modal
+     ======================================================================== */
+  const BLUEPRINTS = {
+    saas: {
+      tag: 'SAAS & WEB PLATFORMS',
+      serviceName: 'SaaS Platform',
+      img: '/assets/showcase-saas.jpg',
+      title: 'Multi-Tenant SaaS & Web Dashboards',
+      summary:
+        'Built for founders and companies turning an idea or internal process into a scalable recurring-revenue software platform.',
+      deliverables: [
+        'Multi-tenant user authentication, roles & team permissions',
+        'Real-time executive analytics & responsive Vue / Nuxt dashboards',
+        'Subscription billing, invoicing, and automated onboarding flows',
+        'Clean Laravel REST API + PostgreSQL / MySQL schema tuned for growth',
+        'Dockerized CI/CD cloud deployment with documentation & handoff',
+      ],
+      stack: ['PHP / Laravel', 'Vue.js', 'Nuxt.js', 'PostgreSQL', 'Docker', 'REST APIs'],
+      delivery: '4–10 Weeks · Weekly Live Demos',
     },
-    '3d': {
-      tag: '3RD DIMENSION · SPATIAL & DEPTH',
-      heading: '3D Spatial Sculptures & Optical Depth',
-      desc: 'Real-time depth-sorted 3D faceted crystal meshes, dynamic Fresnel-inspired rim lighting, volumetric torus knots, and orbital particle halos.',
-      phaseLabel: 'Spatial Morph / Amplitude',
-      proj: 'R³ → R² Perspective',
-      lightboxIndex: 1,
-      presets: ['Geodesic Mesh', 'Crystal Prism', 'Torus Knot'],
+    mobile: {
+      tag: 'IOS & ANDROID MOBILE APPS',
+      serviceName: 'Mobile App',
+      img: '/assets/showcase-mobile.jpg',
+      title: 'Cross-Platform Mobile Ecosystems',
+      summary:
+        'Give your customers a fast, modern mobile app on both iOS and Android powered by a single unified cloud backend.',
+      deliverables: [
+        'Smooth iOS & Android mobile interfaces designed for daily retention',
+        'Shared, secure REST API powering mobile and web admin panels together',
+        'Push notifications, real-time sync, and resilient offline handling',
+        'Admin dashboard to manage users, content, and metrics effortlessly',
+        'App Store & Google Play release preparation and post-launch support',
+      ],
+      stack: ['iOS & Android', 'JavaScript', 'Laravel API', 'MySQL / PostgreSQL', 'Cloud'],
+      delivery: '4–8 Weeks · Real-Device Previews',
     },
-    '4d': {
-      tag: '4TH DIMENSION · SPACETIME POLYTOPES',
-      heading: '4D Hyperdimensional Polytopes',
-      desc: 'True 4D coordinates (x, y, z, w) rotated across XW, YW, and ZW hyper-planes, projected stereographically into 3D space with luminous temporal echo trails.',
-      phaseLabel: 'W-Axis Fold / Rotation',
-      proj: 'R⁴ → R³ → R²',
-      lightboxIndex: 2,
-      presets: ['Tesseract (8-Cell)', '24-Cell Diamond', 'Clifford 4D Torus'],
+    ecommerce: {
+      tag: 'E-COMMERCE & CONVERSION',
+      serviceName: 'E-Commerce',
+      img: '/assets/showcase-ecommerce.jpg',
+      title: 'High-Converting E-Commerce Stores',
+      summary:
+        'Speed and trust directly drive online sales. I build custom storefronts and tailored checkouts engineered to convert visitors into repeat buyers.',
+      deliverables: [
+        'Ultra-fast, mobile-first storefront with crisp visual product presentation',
+        'Frictionless custom checkout & local/international payment gateways',
+        'Inventory, shipping, invoicing, and order-tracking management panel',
+        'SEO-ready architecture and Core Web Vitals performance tuning',
+        'WordPress / WooCommerce customization or bespoke Laravel commerce build',
+      ],
+      stack: ['Laravel', 'WordPress', 'Vue.js', 'Payment Gateways', 'MySQL'],
+      delivery: '3–6 Weeks · Launch Ready',
+    },
+    automation: {
+      tag: 'BUSINESS AUTOMATION & APIS',
+      serviceName: 'API / Automation',
+      img: '/assets/showcase-automation.jpg',
+      title: 'Business Automation & API Engines',
+      summary:
+        'Replace brittle spreadsheets and repetitive manual work with reliable custom software and automated API pipelines.',
+      deliverables: [
+        'Custom internal portals, ERP/CRM connectors, and operational dashboards',
+        'Automated webhooks, background queues, and scheduled sync engines',
+        'Third-party API integrations (payments, shipping, CRM, email, AI)',
+        'Role-controlled audit logs, reporting exports, and alert notifications',
+        'Zero-downtime Docker deployment with clean architecture documentation',
+      ],
+      stack: ['PHP / Laravel', 'REST APIs', 'Webhooks', 'MySQL / PostgreSQL', 'Docker'],
+      delivery: '2–6 Weeks · Immediate ROI',
     },
   };
 
-  const workbench = document.querySelector('.studio-workbench');
-  const labCanvas = document.getElementById('lab-canvas');
-  let labEngine = null;
+  const modal = document.getElementById('blueprint-modal');
+  const modalTag = document.getElementById('modal-tag');
+  const modalImg = document.getElementById('modal-img');
+  const modalTitle = document.getElementById('modal-title');
+  const modalSummary = document.getElementById('modal-summary');
+  const modalDeliverables = document.getElementById('modal-deliverables');
+  const modalStack = document.getElementById('modal-stack');
+  const modalDelivery = document.getElementById('modal-delivery');
+  const modalRequestBtn = document.getElementById('modal-request-btn');
+  let activeBlueprintKey = 'saas';
 
-  if (workbench && labCanvas && engines?.createDimensionsLabEngine) {
-    labEngine = engines.createDimensionsLabEngine(labCanvas, { initialDimension: '4d' });
-
-    const dimTabs = workbench.querySelectorAll('.dim-tab');
-    const viewBtns = workbench.querySelectorAll('.view-btn');
-    const studioArts = workbench.querySelectorAll('.studio-art');
-    const presetContainer = document.getElementById('preset-pills');
-    const statusPill = document.getElementById('studio-status');
-    const dimTag = document.getElementById('dim-tag');
-    const dimHeading = document.getElementById('dim-heading');
-    const dimDesc = document.getElementById('dim-desc');
-    const phaseLabel = document.getElementById('phase-label');
-    const specProj = document.getElementById('spec-proj');
-    const sliderPhase = document.getElementById('slider-phase');
-    const sliderSpeed = document.getElementById('slider-speed');
-    const phaseVal = document.getElementById('phase-val');
-    const speedVal = document.getElementById('speed-val');
-    const studioExpandBtn = document.getElementById('studio-expand');
-
-    let currentDim = '4d';
-    let currentPreset = 0;
-
-    function updateStatusPill() {
-      const meta = DIM_META[currentDim];
-      const pName = meta.presets[currentPreset] || '';
-      if (statusPill) statusPill.textContent = `${currentDim.toUpperCase()} · ${pName}`;
+  function openBlueprint(key) {
+    const bp = BLUEPRINTS[key];
+    if (!bp || !modal) return;
+    activeBlueprintKey = key;
+    if (modalTag) modalTag.textContent = bp.tag;
+    if (modalImg) {
+      modalImg.src = bp.img;
+      modalImg.alt = bp.title;
     }
-
-    function renderPresetButtons(dim) {
-      if (!presetContainer) return;
-      const meta = DIM_META[dim];
-      presetContainer.innerHTML = '';
-      meta.presets.forEach((label, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `preset-pill${idx === currentPreset ? ' is-active' : ''}`;
-        btn.dataset.preset = String(idx);
-        btn.textContent = label;
-        btn.addEventListener('click', () => {
-          currentPreset = idx;
-          presetContainer.querySelectorAll('.preset-pill').forEach((b, bi) => {
-            b.classList.toggle('is-active', bi === idx);
-          });
-          labEngine.setPreset(idx);
-          updateStatusPill();
-        });
-        presetContainer.append(btn);
+    if (modalTitle) modalTitle.textContent = bp.title;
+    if (modalSummary) modalSummary.textContent = bp.summary;
+    if (modalDelivery) modalDelivery.textContent = bp.delivery;
+    if (modalDeliverables) {
+      modalDeliverables.innerHTML = '';
+      bp.deliverables.forEach((item) => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        modalDeliverables.append(li);
       });
     }
-
-    function activateDimension(dim) {
-      if (!DIM_META[dim]) return;
-      currentDim = dim;
-      currentPreset = 0;
-      workbench.dataset.dimension = dim;
-
-      dimTabs.forEach((tab) => {
-        const active = tab.dataset.dim === dim;
-        tab.classList.toggle('is-active', active);
-        tab.setAttribute('aria-selected', String(active));
-      });
-
-      studioArts.forEach((img) => {
-        img.classList.toggle('is-visible', img.dataset.art === dim);
-      });
-
-      const meta = DIM_META[dim];
-      if (dimTag) dimTag.textContent = meta.tag;
-      if (dimHeading) dimHeading.textContent = meta.heading;
-      if (dimDesc) dimDesc.textContent = meta.desc;
-      if (phaseLabel) phaseLabel.textContent = meta.phaseLabel;
-      if (specProj) specProj.textContent = meta.proj;
-
-      renderPresetButtons(dim);
-      labEngine.setDimension(dim);
-      updateStatusPill();
-    }
-
-    dimTabs.forEach((tab) => {
-      tab.addEventListener('click', () => activateDimension(tab.dataset.dim));
-    });
-
-    viewBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const mode = btn.dataset.view;
-        workbench.dataset.viewMode = mode;
-        viewBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
-      });
-    });
-
-    sliderPhase?.addEventListener('input', (e) => {
-      const val = Number(e.target.value);
-      if (phaseVal) phaseVal.textContent = `${val}%`;
-      labEngine.setPhase(val / 100);
-    });
-
-    sliderSpeed?.addEventListener('input', (e) => {
-      const val = Number(e.target.value) / 100;
-      if (speedVal) speedVal.textContent = `${val.toFixed(1)}×`;
-      labEngine.setSpeed(val);
-    });
-
-    studioExpandBtn?.addEventListener('click', () => {
-      openLightbox(DIM_META[currentDim].lightboxIndex);
-    });
-
-    // Triptych "Load X in Studio" deep-link buttons
-    document.querySelectorAll('[data-activate-dim]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const targetDim = btn.dataset.activateDim;
-        activateDimension(targetDim);
-        workbench.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
-      });
-    });
-
-    // Initialize clean preset labels
-    renderPresetButtons('4d');
-    updateStatusPill();
-
-    // Subtle pointer sheen & artwork parallax inside studio viewport
-    const viewport = document.getElementById('studio-viewport');
-    if (viewport && finePointer && !reduceMotion) {
-      viewport.addEventListener('pointermove', (e) => {
-        const r = viewport.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width;
-        const y = (e.clientY - r.top) / r.height;
-        viewport.style.setProperty('--vx', `${x * 100}%`);
-        viewport.style.setProperty('--vy', `${y * 100}%`);
-        viewport.style.setProperty('--sx', `${(0.5 - x) * 18}px`);
-        viewport.style.setProperty('--sy', `${(0.5 - y) * 14}px`);
-      });
-      viewport.addEventListener('pointerleave', () => {
-        viewport.style.setProperty('--sx', '0px');
-        viewport.style.setProperty('--sy', '0px');
+    if (modalStack) {
+      modalStack.innerHTML = '';
+      bp.stack.forEach((tech) => {
+        const li = document.createElement('li');
+        li.textContent = tech;
+        modalStack.append(li);
       });
     }
-  }
-
-  /* ========================================================================
-     7. Fullscreen Bespoke Artwork Lightbox Modal
-     ======================================================================== */
-  const ARTWORK_GALLERY = [
-    {
-      src: '/assets/art-2d.jpg',
-      badge: '2D VECTOR ARTWORK',
-      title: '2D Geometric Precision',
-      desc: 'Flat Swiss-modernist architecture fused with Moroccan eight-fold star geometry, concentric arcs, and luminous hairline symmetry.',
-    },
-    {
-      src: '/assets/art-3d.jpg',
-      badge: '3D SCULPTURAL RENDER',
-      title: '3D Optical Titanium & Crystal Sculpture',
-      desc: 'Cinema-grade brushed dark titanium, beveled crystal glass monoliths with raytraced dispersion, and orbital fiber-optic light arcs.',
-    },
-    {
-      src: '/assets/art-4d.jpg',
-      badge: '4D HYPERSPACE ARTWORK',
-      title: '4D Tesseract Spatiotemporal Manifold',
-      desc: 'Nested crystalline 4D hypercube unfolding through time-echo refractive glass planes and chromatic light ribbons.',
-    },
-    {
-      src: '/assets/showcase-saas.jpg',
-      badge: '3D SAAS ARCHITECTURE',
-      title: 'Multi-Tenant SaaS Platforms',
-      desc: 'Isometric dark-frosted glass analytics layers representing high-throughput Laravel, Vue.js, Nuxt.js, and PostgreSQL SaaS platforms.',
-    },
-    {
-      src: '/assets/showcase-mobile.jpg',
-      badge: '3D MOBILE ECOSYSTEMS',
-      title: 'Cross-Platform iOS & Android Applications',
-      desc: 'Exploded spatial UI architecture suspended over matte titanium mobile hardware, powered by unified cloud REST APIs.',
-    },
-    {
-      src: '/assets/showcase-automation.jpg',
-      badge: '4D AUTOMATION ENGINE',
-      title: 'Business Automation & API Pipelines',
-      desc: 'Orbital smoked-glass rings and glowing fiber-optic data streams symbolizing resilient automated workflows and custom software.',
-    },
-  ];
-
-  const lightbox = document.getElementById('lightbox');
-  const lbImg = document.getElementById('lightbox-img');
-  const lbBadge = document.getElementById('lightbox-badge');
-  const lbTitle = document.getElementById('lightbox-title');
-  const lbDesc = document.getElementById('lightbox-desc');
-  let lbIndex = 0;
-
-  function renderLightbox(index) {
-    lbIndex = ((index % ARTWORK_GALLERY.length) + ARTWORK_GALLERY.length) % ARTWORK_GALLERY.length;
-    const item = ARTWORK_GALLERY[lbIndex];
-    if (lbImg) {
-      lbImg.src = item.src;
-      lbImg.alt = item.title;
-    }
-    if (lbBadge) lbBadge.textContent = item.badge;
-    if (lbTitle) lbTitle.textContent = item.title;
-    if (lbDesc) lbDesc.textContent = item.desc;
-  }
-
-  function openLightbox(index) {
-    if (!lightbox) return;
-    renderLightbox(index);
-    lightbox.classList.add('is-open');
-    lightbox.setAttribute('aria-hidden', 'false');
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('no-scroll');
   }
 
-  function closeLightbox() {
-    if (!lightbox) return;
-    lightbox.classList.remove('is-open');
-    lightbox.setAttribute('aria-hidden', 'true');
+  function closeBlueprint() {
+    if (!modal) return;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('no-scroll');
   }
 
-  document.querySelectorAll('[data-open-lightbox]').forEach((btn) => {
-    const idx = Number(btn.dataset.openLightbox);
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      openLightbox(idx);
+  document.querySelectorAll('[data-open-blueprint]').forEach((el) => {
+    el.addEventListener('click', () => openBlueprint(el.dataset.openBlueprint));
+  });
+  document.querySelectorAll('[data-close-modal]').forEach((el) => {
+    el.addEventListener('click', closeBlueprint);
+  });
+
+  /* ========================================================================
+     8. Interactive 10-Second Client Project Brief Builder
+     ======================================================================== */
+  const serviceChips = document.querySelectorAll('#brief-services .chip');
+  const timelineChips = document.querySelectorAll('#brief-timeline .chip');
+  const briefNote = document.getElementById('brief-note');
+  const briefPreview = document.getElementById('brief-preview');
+  const briefSendLinkedIn = document.getElementById('brief-send-linkedin');
+  const briefCopyOnly = document.getElementById('brief-copy-only');
+  const briefCopyLabel = document.getElementById('brief-copy-label');
+
+  const selectedServices = new Set(['Web Application']);
+  let selectedTimeline = 'Fast MVP (2–4 weeks)';
+
+  function buildBriefText() {
+    const services = [...selectedServices];
+    const scope = services.length ? services.join(', ') : 'Custom Software';
+    const note = briefNote?.value.trim();
+    let msg = `Hi Mohamed! I'd like to discuss a project:\n• Scope: ${scope}\n• Timeline: ${selectedTimeline}`;
+    if (note) msg += `\n• Details: ${note}`;
+    return msg;
+  }
+
+  function renderBrief() {
+    if (briefPreview) briefPreview.textContent = buildBriefText();
+  }
+
+  function selectSingleServiceInBrief(serviceName) {
+    selectedServices.clear();
+    selectedServices.add(serviceName);
+    serviceChips.forEach((chip) => {
+      chip.classList.toggle('is-active', chip.dataset.service === serviceName);
     });
-    const mediaImg = btn.closest('.art-card-media, .showcase-media')?.querySelector('img');
-    mediaImg?.addEventListener('click', () => openLightbox(idx));
+    renderBrief();
+  }
+
+  serviceChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const name = chip.dataset.service;
+      if (selectedServices.has(name) && selectedServices.size > 1) {
+        selectedServices.delete(name);
+        chip.classList.remove('is-active');
+      } else {
+        selectedServices.add(name);
+        chip.classList.add('is-active');
+      }
+      renderBrief();
+    });
   });
 
-  document.querySelectorAll('[data-close-lightbox]').forEach((el) => {
-    el.addEventListener('click', closeLightbox);
+  timelineChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      selectedTimeline = chip.dataset.timeline;
+      timelineChips.forEach((c) => c.classList.toggle('is-active', c === chip));
+      renderBrief();
+    });
   });
 
-  document.getElementById('lb-prev')?.addEventListener('click', () => renderLightbox(lbIndex - 1));
-  document.getElementById('lb-next')?.addEventListener('click', () => renderLightbox(lbIndex + 1));
+  briefNote?.addEventListener('input', renderBrief);
+  renderBrief();
+
+  async function copyBriefToClipboard() {
+    const text = buildBriefText();
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  let copyResetTimer;
+  briefCopyOnly?.addEventListener('click', async () => {
+    await copyBriefToClipboard();
+    briefCopyOnly.classList.add('copied');
+    if (briefCopyLabel) briefCopyLabel.textContent = 'Brief copied ✓';
+    clearTimeout(copyResetTimer);
+    copyResetTimer = setTimeout(() => {
+      briefCopyOnly.classList.remove('copied');
+      if (briefCopyLabel) briefCopyLabel.textContent = 'Copy Brief';
+    }, 2400);
+  });
+
+  briefSendLinkedIn?.addEventListener('click', async () => {
+    await copyBriefToClipboard();
+    if (briefCopyLabel) briefCopyLabel.textContent = 'Copied! Paste on LinkedIn ✓';
+    briefCopyOnly?.classList.add('copied');
+    window.open('https://linkedin.com/in/morouhi', '_blank', 'noopener,noreferrer');
+    clearTimeout(copyResetTimer);
+    copyResetTimer = setTimeout(() => {
+      briefCopyOnly?.classList.remove('copied');
+      if (briefCopyLabel) briefCopyLabel.textContent = 'Copy Brief';
+    }, 3200);
+  });
+
+  // Quick prefill from Solution cards & Blueprint modal
+  function jumpToBriefWithService(serviceName) {
+    selectSingleServiceInBrief(serviceName);
+    const target = document.getElementById('brief-builder');
+    target?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+  }
+
+  document.querySelectorAll('[data-prefill-service]').forEach((btn) => {
+    btn.addEventListener('click', () => jumpToBriefWithService(btn.dataset.prefillService));
+  });
+
+  modalRequestBtn?.addEventListener('click', () => {
+    const bp = BLUEPRINTS[activeBlueprintKey];
+    closeBlueprint();
+    if (bp) jumpToBriefWithService(bp.serviceName);
+  });
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (lightbox?.classList.contains('is-open')) closeLightbox();
+      if (modal?.classList.contains('is-open')) closeBlueprint();
       if (drawer?.classList.contains('is-open')) setDrawerOpen(false);
-    } else if (lightbox?.classList.contains('is-open')) {
-      if (e.key === 'ArrowLeft') renderLightbox(lbIndex - 1);
-      if (e.key === 'ArrowRight') renderLightbox(lbIndex + 1);
     }
   });
 
   /* ========================================================================
-     8. Share / Copy Portfolio Link Pill
-     ======================================================================== */
-  const copyBtn = document.getElementById('copy-link-btn');
-  const copyText = document.getElementById('copy-link-text');
-  if (copyBtn && copyText) {
-    let copyTimer;
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        copyBtn.classList.add('copied');
-        copyText.textContent = 'Link copied ✓';
-      } catch {
-        copyText.textContent = 'morouhi.dev ✓';
-      }
-      clearTimeout(copyTimer);
-      copyTimer = setTimeout(() => {
-        copyBtn.classList.remove('copied');
-        copyText.textContent = 'Share portfolio ⧉';
-      }, 2400);
-    });
-  }
-
-  /* ========================================================================
-     9. Desktop Pointer Craft: Spotlight, Custom Halo, 3D Tilt & Magnetic Pull
+     9. Desktop Pointer Craft: Spotlight, 3D Tilt, Magnetic Pull & Cursor Halo
      ======================================================================== */
   if (!reduceMotion && finePointer) {
-    // Hero spotlight
     const hero = document.querySelector('.hero');
     hero?.addEventListener('pointermove', (e) => {
       const r = hero.getBoundingClientRect();
@@ -478,16 +465,16 @@
       hero.style.setProperty('--my', `${e.clientY - r.top}px`);
     });
 
-    // Hero 4D Portal subtle 3D parallax tilt
+    const heroPortal = document.getElementById('hero-portal');
     if (heroPortal) {
       heroPortal.addEventListener('pointermove', (e) => {
         const r = heroPortal.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width;
         const y = (e.clientY - r.top) / r.height;
-        heroPortal.style.setProperty('--ry', `${(x - 0.5) * 9}deg`);
-        heroPortal.style.setProperty('--rx', `${(0.5 - y) * 9}deg`);
-        heroPortal.style.setProperty('--px', `${(0.5 - x) * 16}px`);
-        heroPortal.style.setProperty('--py', `${(0.5 - y) * 16}px`);
+        heroPortal.style.setProperty('--ry', `${(x - 0.5) * 8}deg`);
+        heroPortal.style.setProperty('--rx', `${(0.5 - y) * 8}deg`);
+        heroPortal.style.setProperty('--px', `${(0.5 - x) * 14}px`);
+        heroPortal.style.setProperty('--py', `${(0.5 - y) * 14}px`);
       });
       heroPortal.addEventListener('pointerleave', () => {
         heroPortal.style.setProperty('--rx', '0deg');
@@ -497,16 +484,15 @@
       });
     }
 
-    // 3D Tilt + pointer-tracking glow on Service & Triptych Art Cards
-    document.querySelectorAll('.card, .art-card').forEach((card) => {
+    document.querySelectorAll('.card, .solution-card').forEach((card) => {
       card.addEventListener('pointermove', (e) => {
         const r = card.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width;
         const y = (e.clientY - r.top) / r.height;
         card.style.setProperty('--cx', `${x * 100}%`);
         card.style.setProperty('--cy', `${y * 100}%`);
-        card.style.setProperty('--ry', `${(x - 0.5) * 9}deg`);
-        card.style.setProperty('--rx', `${(0.5 - y) * 9}deg`);
+        card.style.setProperty('--ry', `${(x - 0.5) * 7}deg`);
+        card.style.setProperty('--rx', `${(0.5 - y) * 7}deg`);
       });
       card.addEventListener('pointerleave', () => {
         card.style.setProperty('--rx', '0deg');
@@ -514,14 +500,13 @@
       });
     });
 
-    // Magnetic buttons & pills
     document.querySelectorAll('.magnetic').forEach((el) => {
       const inner = el.querySelector('span');
       el.addEventListener('pointermove', (e) => {
         const r = el.getBoundingClientRect();
         const dx = e.clientX - (r.left + r.width / 2);
         const dy = e.clientY - (r.top + r.height / 2);
-        el.style.transform = `translate(${dx * 0.22}px, ${dy * 0.3}px)`;
+        el.style.transform = `translate(${dx * 0.2}px, ${dy * 0.28}px)`;
         if (inner) inner.style.transform = `translate(${dx * 0.08}px, ${dy * 0.12}px)`;
       });
       el.addEventListener('pointerleave', () => {
@@ -530,12 +515,10 @@
       });
     });
 
-    // Custom smooth trailing cursor halo
     const ring = document.querySelector('.cursor-ring');
     const dot = document.querySelector('.cursor-dot');
     if (ring && dot) {
-      let mx = -100, my = -100;
-      let rx = -100, ry = -100;
+      let mx = -100, my = -100, rx = -100, ry = -100;
       let active = false;
 
       window.addEventListener('pointermove', (e) => {
@@ -550,23 +533,17 @@
         }
       }, { passive: true });
 
-      document.addEventListener('pointerleave', () => {
-        document.body.classList.remove('has-cursor');
-      });
+      document.addEventListener('pointerleave', () => document.body.classList.remove('has-cursor'));
       document.addEventListener('pointerenter', () => {
         if (active) document.body.classList.add('has-cursor');
       });
 
-      const interactiveSelector = 'a, button, input, .portal-canvas, .studio-canvas';
+      const interactiveSel = 'a, button, textarea, input, .solution-media';
       document.addEventListener('pointerover', (e) => {
-        if (e.target.closest(interactiveSelector)) {
-          document.body.classList.add('cursor-hover');
-        }
+        if (e.target.closest(interactiveSel)) document.body.classList.add('cursor-hover');
       });
       document.addEventListener('pointerout', (e) => {
-        if (e.target.closest(interactiveSelector)) {
-          document.body.classList.remove('cursor-hover');
-        }
+        if (e.target.closest(interactiveSel)) document.body.classList.remove('cursor-hover');
       });
 
       function animateRing() {

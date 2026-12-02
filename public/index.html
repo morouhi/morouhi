@@ -5,83 +5,204 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mohamed Rouhi — Software Engineer & Full Stack Developer</title>
   <meta name="description" content="Mohamed Rouhi, software engineer and full stack web & mobile developer based in Morocco. Laravel, Vue.js, Nuxt.js, APIs, SaaS and custom software.">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07070a">
   <meta property="og:title" content="Mohamed Rouhi — Software Engineer">
   <meta property="og:description" content="Full stack web & mobile developer based in Morocco.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👋</text></svg>">
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="/styles.css">
+  <script src="/main.js" defer></script>
 </head>
 <body>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
   <header class="site-header">
-    <a class="logo" href="/">morouhi</a>
+    <a class="logo" href="#top" aria-label="Mohamed Rouhi, back to top">
+      <span class="logo-mark">MR</span><span class="logo-text">morouhi</span>
+    </a>
     <nav aria-label="Main">
       <ul>
         <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
         <li><a href="#stack">Stack</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a class="nav-cta" href="#contact">Contact</a></li>
       </ul>
     </nav>
   </header>
 
-  <main>
+  <main id="top">
+    <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
-      <p class="eyebrow">Based in Morocco 🇲🇦 · Working worldwide</p>
-      <h1 id="hero-title">Hi, I'm Mohamed Rouhi.</h1>
-      <p class="lead">
-        Software engineer and full stack web &amp; mobile developer. I help companies and
-        startups build <strong>scalable</strong>, <strong>secure</strong> and
-        <strong>high-performance</strong> digital products.
-      </p>
-      <p class="actions">
-        <a class="button" href="#contact">Get in touch</a>
-        <a class="button button-ghost" href="https://github.com/morouhi">GitHub</a>
-      </p>
+      <div class="hero-bg" aria-hidden="true">
+        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+        <span class="grid"></span>
+        <span class="spotlight"></span>
+      </div>
+
+      <div class="hero-inner">
+        <p class="eyebrow intro" style="--d:0">
+          <span class="dot"></span> Available for new projects · Morocco 🇲🇦
+        </p>
+
+        <h1 id="hero-title" aria-label="I build web apps that help businesses grow.">
+          <span class="line" aria-hidden="true">
+            <span class="word" style="--d:1">I</span>
+            <span class="word" style="--d:2">build</span>
+          </span>
+          <span class="line rotator-line" aria-hidden="true">
+            <span class="word rotator" style="--d:3">
+              <span class="rotator-track">
+                <span class="gradient-text">web apps</span>
+                <span class="gradient-text">mobile apps</span>
+                <span class="gradient-text">SaaS platforms</span>
+                <span class="gradient-text">APIs</span>
+                <span class="gradient-text">web apps</span>
+              </span>
+            </span>
+          </span>
+          <span class="line" aria-hidden="true">
+            <span class="word" style="--d:4">that</span>
+            <span class="word" style="--d:5">help</span>
+            <span class="word" style="--d:6">businesses</span>
+            <span class="word" style="--d:7">grow.</span>
+          </span>
+        </h1>
+
+        <p class="lead intro" style="--d:8">
+          I'm <strong>Mohamed Rouhi</strong>, a software engineer and full stack web &amp; mobile
+          developer. I help companies and startups ship <strong>scalable</strong>,
+          <strong>secure</strong> and <strong>high-performance</strong> digital products.
+        </p>
+
+        <p class="actions intro" style="--d:9">
+          <a class="button magnetic" href="#contact"><span>Start a project</span> <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="button button-ghost magnetic" href="https://github.com/morouhi"><span>View GitHub</span></a>
+        </p>
+      </div>
+
+      <a class="scroll-hint intro" style="--d:11" href="#services" aria-label="Scroll to services">
+        <span class="mouse"><span class="wheel"></span></span>
+      </a>
     </section>
 
-    <section id="services" aria-labelledby="services-title">
-      <h2 id="services-title">What I do</h2>
+    <!-- MARQUEE -->
+    <section id="stack" class="marquee-section" aria-labelledby="stack-title">
+      <h2 id="stack-title" class="visually-hidden">Technologies &amp; tools</h2>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>PHP</span><span>Laravel</span><span>Vue.js</span><span>Nuxt.js</span><span>WordPress</span><span>JavaScript</span><span>REST APIs</span><span>MySQL</span><span>PostgreSQL</span><span>Docker</span><span>Git</span><span>Cloud</span>
+          <span>PHP</span><span>Laravel</span><span>Vue.js</span><span>Nuxt.js</span><span>WordPress</span><span>JavaScript</span><span>REST APIs</span><span>MySQL</span><span>PostgreSQL</span><span>Docker</span><span>Git</span><span>Cloud</span>
+        </div>
+      </div>
+      <div class="marquee marquee-reverse" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Web apps</span><span>Mobile apps</span><span>SaaS</span><span>APIs</span><span>E-commerce</span><span>Automation</span><span>Dashboards</span><span>Custom software</span>
+          <span>Web apps</span><span>Mobile apps</span><span>SaaS</span><span>APIs</span><span>E-commerce</span><span>Automation</span><span>Dashboards</span><span>Custom software</span>
+        </div>
+      </div>
+      <ul class="visually-hidden">
+        <li>PHP</li><li>Laravel</li><li>WordPress</li><li>JavaScript</li><li>Vue.js</li><li>Nuxt.js</li>
+        <li>REST APIs</li><li>MySQL</li><li>PostgreSQL</li><li>Docker</li><li>Git</li><li>Cloud deployment</li>
+      </ul>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section" aria-labelledby="services-title">
+      <header class="section-head reveal">
+        <p class="kicker">01 — Services</p>
+        <h2 id="services-title">What I do</h2>
+      </header>
       <ul class="cards">
-        <li><h3>Web applications</h3><p>Fast, maintainable web apps built for real business needs.</p></li>
-        <li><h3>Mobile apps</h3><p>iOS and Android apps that share a solid backend.</p></li>
-        <li><h3>Backend &amp; APIs</h3><p>REST APIs and web services that are secure and well documented.</p></li>
-        <li><h3>SaaS platforms</h3><p>Multi-tenant products, billing and dashboards.</p></li>
-        <li><h3>Business automation</h3><p>Internal tools that remove repetitive work.</p></li>
-        <li><h3>E-commerce</h3><p>Online stores and custom checkout flows.</p></li>
+        <li class="card reveal" style="--i:0">
+          <span class="card-icon" aria-hidden="true">◐</span>
+          <h3>Web applications</h3>
+          <p>Fast, maintainable web apps built around real business needs.</p>
+        </li>
+        <li class="card reveal" style="--i:1">
+          <span class="card-icon" aria-hidden="true">▢</span>
+          <h3>Mobile apps</h3>
+          <p>iOS and Android apps backed by a solid, shared backend.</p>
+        </li>
+        <li class="card reveal" style="--i:2">
+          <span class="card-icon" aria-hidden="true">⌁</span>
+          <h3>Backend &amp; APIs</h3>
+          <p>Secure, well-documented REST APIs and web services.</p>
+        </li>
+        <li class="card reveal" style="--i:3">
+          <span class="card-icon" aria-hidden="true">◇</span>
+          <h3>SaaS platforms</h3>
+          <p>Multi-tenant products with billing, roles and dashboards.</p>
+        </li>
+        <li class="card reveal" style="--i:4">
+          <span class="card-icon" aria-hidden="true">↻</span>
+          <h3>Business automation</h3>
+          <p>Internal tools that take repetitive work off your team.</p>
+        </li>
+        <li class="card reveal" style="--i:5">
+          <span class="card-icon" aria-hidden="true">◎</span>
+          <h3>E-commerce</h3>
+          <p>Online stores and custom checkout flows that convert.</p>
+        </li>
       </ul>
     </section>
 
-    <section id="stack" aria-labelledby="stack-title">
-      <h2 id="stack-title">Technologies &amp; tools</h2>
-      <ul class="tags">
-        <li>PHP</li><li>Laravel</li><li>WordPress</li>
-        <li>JavaScript</li><li>Vue.js</li><li>Nuxt.js</li>
-        <li>REST APIs</li><li>MySQL</li><li>PostgreSQL</li>
-        <li>Docker</li><li>Git</li><li>Cloud deployment</li>
-      </ul>
+    <!-- PROCESS -->
+    <section id="process" class="section" aria-labelledby="process-title">
+      <header class="section-head reveal">
+        <p class="kicker">02 — Process</p>
+        <h2 id="process-title">How I work</h2>
+      </header>
+      <ol class="steps">
+        <li class="step reveal" style="--i:0">
+          <span class="step-num">01</span>
+          <div><h3>Discover</h3><p>We talk through your goals, users and constraints, and agree on scope.</p></div>
+        </li>
+        <li class="step reveal" style="--i:1">
+          <span class="step-num">02</span>
+          <div><h3>Design</h3><p>I plan the architecture and the screens before writing production code.</p></div>
+        </li>
+        <li class="step reveal" style="--i:2">
+          <span class="step-num">03</span>
+          <div><h3>Build</h3><p>Short iterations with regular demos, so you see progress every week.</p></div>
+        </li>
+        <li class="step reveal" style="--i:3">
+          <span class="step-num">04</span>
+          <div><h3>Launch &amp; grow</h3><p>Deployment, monitoring and improvements after go-live.</p></div>
+        </li>
+      </ol>
     </section>
 
-    <section id="mission" aria-labelledby="mission-title">
-      <h2 id="mission-title">My mission</h2>
-      <p>
+    <!-- MISSION -->
+    <section id="mission" class="section mission" aria-labelledby="mission-title">
+      <p class="kicker reveal">03 — Mission</p>
+      <h2 id="mission-title" class="visually-hidden">My mission</h2>
+      <p class="mission-text" data-split>
         To build high-quality web and mobile software that helps businesses improve
         efficiency, reach more customers and scale faster.
       </p>
     </section>
 
-    <section id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Let's work together</h2>
-      <p>Have a project in mind? Reach out on any of these:</p>
-      <ul class="links">
-        <li><a href="https://linkedin.com/in/morouhi">LinkedIn</a></li>
-        <li><a href="https://instagram.com/morouhi">Instagram</a></li>
-        <li><a href="https://github.com/morouhi">GitHub</a></li>
+    <!-- CONTACT -->
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <p class="kicker reveal">04 — Contact</p>
+      <h2 id="contact-title" class="contact-title reveal">
+        Let's build<br><span class="gradient-text">something great.</span>
+      </h2>
+      <p class="reveal">Have a project in mind? Reach out on any of these:</p>
+      <ul class="links reveal">
+        <li><a class="pill magnetic" href="https://linkedin.com/in/morouhi"><span>LinkedIn ↗</span></a></li>
+        <li><a class="pill magnetic" href="https://instagram.com/morouhi"><span>Instagram ↗</span></a></li>
+        <li><a class="pill magnetic" href="https://github.com/morouhi"><span>GitHub ↗</span></a></li>
       </ul>
     </section>
   </main>
 
   <footer class="site-footer">
     <p>© 2026 Mohamed Rouhi</p>
+    <a href="#top">Back to top ↑</a>
   </footer>
 </body>
 </html>

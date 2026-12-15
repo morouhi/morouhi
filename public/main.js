@@ -750,10 +750,24 @@
 
   // Opened from the NFC card (/card redirects to /?card) or a #card link.
   const params = new URLSearchParams(location.search);
+  const seenKey = 'morouhi-card-seen';
+  const alreadySeen = () => { try { return sessionStorage.getItem(seenKey) === '1'; } catch { return false; } };
+  const markSeen = () => { try { sessionStorage.setItem(seenKey, '1'); } catch {} };
+  cardDialog?.addEventListener('close', markSeen);
+
   if (params.has('card') || params.has('nfc') || location.hash === '#card') {
     // Drop the flag so a refresh or shared link lands on the plain portfolio.
     history.replaceState(null, '', location.pathname);
     requestAnimationFrame(openCard);
+  } else if (
+    // NFC taps (and QR scans) open the page with no referrer on a phone. Visitors arriving
+    // from LinkedIn, Google, etc. carry a referrer and see the normal portfolio instead.
+    matchMedia('(pointer: coarse)').matches
+    && !document.referrer
+    && !location.hash
+    && !alreadySeen()
+  ) {
+    setTimeout(openCard, 350);
   }
 
   document.querySelectorAll('[data-save-contact]').forEach((link) => {

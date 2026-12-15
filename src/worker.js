@@ -77,8 +77,10 @@ export default {
       const photo = await loadPhoto(request, env);
       return new Response(buildVCard(`${url.origin}/`, photo), {
         headers: {
-          'Content-Type': 'text/vcard; charset=utf-8',
-          'Content-Disposition': 'attachment; filename="Mohamed-Rouhi.vcf"',
+          // text/x-vcard is the type Android contact apps register for; iOS accepts it too.
+          // inline (not attachment) lets the phone hand the file straight to its Contacts app.
+          'Content-Type': 'text/x-vcard; charset=utf-8',
+          'Content-Disposition': 'inline; filename="Mohamed-Rouhi.vcf"',
           'Cache-Control': 'public, max-age=3600',
           'X-Content-Type-Options': 'nosniff',
         },

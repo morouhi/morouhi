@@ -67,7 +67,7 @@
      ======================================================================== */
   const toastEl = document.getElementById('toast');
   let toastTimer;
-  function showToast(msg) {
+  function showToast(msg, ms = 2800) {
     if (!toastEl) return;
     toastEl.textContent = msg;
     toastEl.setAttribute('aria-hidden', 'false');
@@ -76,7 +76,7 @@
     toastTimer = setTimeout(() => {
       toastEl.classList.remove('is-visible');
       toastEl.setAttribute('aria-hidden', 'true');
-    }, 2800);
+    }, ms);
   }
 
   /* ========================================================================
@@ -772,7 +772,12 @@
 
   document.querySelectorAll('[data-save-contact]').forEach((link) => {
     link.addEventListener('click', () => {
-      showToast('Opening contact card — tap “Add to Contacts” / “Save”.');
+      // Android browsers always download .vcf files; tell people the one extra tap.
+      if (/Android/i.test(navigator.userAgent)) {
+        showToast('Contact downloaded — tap “Open” below, then choose Contacts to save.', 7000);
+      } else {
+        showToast('Opening contact card — tap “Add to Contacts” / “Save”.');
+      }
     });
   });
 

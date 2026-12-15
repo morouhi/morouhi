@@ -45,7 +45,7 @@
   syncThemeUI();
 
   /* ========================================================================
-     2. Live Morocco Time (Casablanca GMT+1)
+     2. Live Morocco Time (Casablanca GMT)
      ======================================================================== */
   const clocks = document.querySelectorAll('[data-morocco-time]');
   function updateClock() {
@@ -56,7 +56,7 @@
         minute: '2-digit',
         hour12: false,
       }).format(new Date());
-      clocks.forEach((el) => { el.textContent = `${t} GMT+1`; });
+      clocks.forEach((el) => { el.textContent = `${t} GMT`; });
     } catch {}
   }
   updateClock();
@@ -717,6 +717,80 @@
   /* ========================================================================
      9. Stationery Project Note Builder + Prefill Triggers
      ======================================================================== */
+
+  /* ========================================================================
+     NFC Digital Business Card · Save Contact · Share · Mobile Dock
+     ======================================================================== */
+  const cardDialog = document.getElementById('vcard');
+  const dock = document.querySelector('.mobile-dock');
+  const cardUrl = `${location.origin}/card`;
+
+  function openCard() {
+    if (!cardDialog || cardDialog.open) return;
+    cardDialog.showModal();
+  }
+
+  function closeCard() {
+    cardDialog?.close();
+  }
+
+  document.querySelectorAll('[data-open-card]').forEach((btn) => btn.addEventListener('click', openCard));
+  document.querySelectorAll('[data-close-card]').forEach((btn) => btn.addEventListener('click', closeCard));
+
+  // Light-dismiss fallback where <dialog closedby="any"> is not supported (Safari).
+  if (cardDialog && !('closedBy' in HTMLDialogElement.prototype)) {
+    cardDialog.addEventListener('click', (event) => {
+      if (event.target !== cardDialog) return;
+      const r = cardDialog.getBoundingClientRect();
+      const inside = r.top <= event.clientY && event.clientY <= r.bottom
+        && r.left <= event.clientX && event.clientX <= r.right;
+      if (!inside) closeCard();
+    });
+  }
+
+  // Opened from the NFC card (/card redirects to /?card) or a #card link.
+  const params = new URLSearchParams(location.search);
+  if (params.has('card') || params.has('nfc') || location.hash === '#card') {
+    // Drop the flag so a refresh or shared link lands on the plain portfolio.
+    history.replaceState(null, '', location.pathname);
+    requestAnimationFrame(openCard);
+  }
+
+  document.querySelectorAll('[data-save-contact]').forEach((link) => {
+    link.addEventListener('click', () => {
+      showToast('Opening contact card — tap “Add to Contacts” / “Save”.');
+    });
+  });
+
+  document.querySelector('[data-share-card]')?.addEventListener('click', async () => {
+    const data = {
+      title: 'Mohamed Rouhi — Software Engineer',
+      text: 'Mohamed Rouhi · Full-stack web & mobile software engineer',
+      url: cardUrl,
+    };
+    if (navigator.share) {
+      try { await navigator.share(data); } catch {}
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(cardUrl);
+      showToast('Card link copied to clipboard.');
+    } catch {
+      showToast(cardUrl);
+    }
+  });
+
+  // Dock: hide while the contact section/footer (which repeat these actions) are on screen.
+  if (dock && 'IntersectionObserver' in window) {
+    const watched = [document.getElementById('contact'), document.querySelector('.site-footer')].filter(Boolean);
+    const visible = new Set();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+      dock.classList.toggle('is-hidden', visible.size > 0);
+    }, { threshold: 0.15 });
+    watched.forEach((el) => io.observe(el));
+  }
+
   const scopeTags = document.querySelectorAll('#note-scopes .pick-tag');
   const timeTags = document.querySelectorAll('#note-times .pick-tag');
   const noteInput = document.getElementById('note-details');
